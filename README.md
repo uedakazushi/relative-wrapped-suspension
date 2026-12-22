@@ -1,6 +1,6 @@
 # 相対 wrapped 深谷圏の懸垂
 
-2026年12月23日 / v0.7 / 研究草稿
+2026年12月23日 / v0.8 / 研究草稿
 
 [研究方針](00_research_plan.md) から再開する。正本はこの公開リポジトリの main。[研究ノート](01_research_notes.md) に全余芯への延長と Lekili–Segal の特異値、Arai の半球面的捻りとの比較を置く。
 
@@ -18,7 +18,7 @@ $M_n=\{\sum z_j^2=1-r^m\},\ D_n=\{r=0\},\ m\ge3,\ n\ge2$。定義10.4の両側�
 
 定理11.7の入力は thimble と二つの次数を指定した相対圏の増強。射の濾過商から一変数の圏 $\mathcal J$ を取り出す。相対 Serre 関手を $\mathbb S$ として $F_n=\mathbb S[1-n]$ と置き、射を $\bigoplus_{b\ge0}\operatorname{Hom}_{\mathcal J}(F_n^bP,Q)$ として完全包を取る。懸垂は $F_n$ を $F_n[-1]$ に替える操作である（定理11.5）。系11.6は単一の thimble から次元を検出する。
 
-[命題11.9–11.11](papers/sections/cyclic-intrinsic.tex) では零次の二項積から濾過と随伴次数を一係数まで決め、球面の零次の錐表示と充填後の一周積でその非消滅を示す。[定理11.12・系11.13](papers/sections/cyclic-positive.tex) は正の濾過次数の項を消去し、混合変形全体を比較せずに thimble の圏を復元する。二重次数、厳密単位、自由な射加群、曲率零と零次極小性を仮定する。
+[命題11.9–11.11](papers/sections/cyclic-intrinsic.tex) では零次の二項積から濾過と随伴次数を一係数まで決め、球面の零次の錐表示と充填後の一周積でその非消滅を示す。[定理11.12・系11.13](papers/sections/cyclic-positive.tex) は正の濾過次数の項を消去し、混合変形全体を比較せずに thimble の圏を復元する。二重次数、厳密単位、自由な射加群、曲率零と零次極小性を仮定する。命題11.14は正の濾過次数ごとの変形複体を計算し、曲面では各段に次数零の類が残ることを示す。
 
 複素次元 $n\ge3$ では、穿孔側の全 wrapped 圏上で、球面の交点数付き演算を延ばし、偏角を持ち上げた対象上で巻き数を保つ曲率付き形式変形が同型を除いて一意に存在する（[主稿定義9.1、補題9.2、定理9.4](papers/sections/cyclic-reconstruction.tex)）。余芯上の標準形は $XY=YX$ と曲率 $tX^m$。曲率零の有限捻りを冪等完備化した全圏を完備係数上の同変行列因子化と同定する。正の周回次数から作る随伴次数環の第 $b$ 段を $b$ だけ下げて構成し直すと次の次元になる（定理9.8）。零次で余芯と球面を同時に保つ完全関手には障害がある（命題9.10、例9.11）。
 
@@ -38,9 +38,12 @@ $M_n=\{\sum z_j^2=1-r^m\},\ D_n=\{r=0\},\ m\ge3,\ n\ge2$。定義10.4の両側�
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/relative-wrapped-suspension.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/conic-lifts.tex"
 python3 scripts/check_cyclic.py
+python3 scripts/check_positive.py
 python3 scripts/check_branches.py
 ```
 
 [主稿の検算](scripts/check_cyclic.py) は $3\le m\le10$ の Koszul 行列、Massey 積、bar 演算の交換子、$1\le w\le4$ の周回数別の次数、球面捻りの対と格子作用、曲率の指数条件、零ファイバーの比較の次数制限（入力数16まで）を確認する。一般次元については $2\le n\le10,3\le m\le10$、入力数12までの負周回の排除、混合二次項の Clifford 行列、可逆化の恒等式も検算する。二重次数と錐の符号・零ホモトピー、入力数と $t$ 次数が各12以下の移送木の次数上界も検査する。第11節は両次数、Serre 関手の反復、自己射の周期、濾過不等式（入力数40、係数次数6まで）を検査する。いずれも有限範囲の検算である。解析の独立検証と初出性の確定は未完了。
+
+[正の濾過次数の検算](scripts/check_positive.py) は定理11.12と命題11.14の有限例を扱う。懸垂符号を実装し、五組のパラメータで閉性を107,136件、制限した二つの交換子を $c=1$ で検査する。
 
 [二枝の検算](scripts/check_branches.py) は次数1から7までの根の多重集合119例で、局所次数、行列式と重み付きの和、特異値の相殺を確認する。二重根での長さ二の代数も行列で検査する。両稿とも解析の一般的な検証、形式証明、初出性の確定は未了。

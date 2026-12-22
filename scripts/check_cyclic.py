@@ -1,4 +1,4 @@
-"""relative-wrapped-suspension v0.7, 2026-12-23. Finite checks only. Run with Python 3 + SymPy."""
+"""relative-wrapped-suspension v0.8, 2026-12-23. Finite checks only. Run with Python 3 + SymPy."""
 from itertools import product
 import sympy as s
 

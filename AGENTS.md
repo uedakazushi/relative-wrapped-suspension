@@ -1,6 +1,6 @@
 # 相対 wrapped 深谷圏の懸垂の作業指示
 
-2026年12月23日 / v0.7
+2026年12月23日 / v0.8
 
 - [research-hub](https://github.com/uedakazushi/research-hub) の該当項目、この指示、[研究方針](00_research_plan.md) の固有の目標と一般原則、[研究ノート](01_research_notes.md) の順に確認する。この公開リポジトリの main が正本。主たる公表用原稿は必ず `papers/relative-wrapped-suspension.tex` とする。日本語 LuaLaTeX を用い、分割原稿の root 指定、文献、組版と検算を README と整合させる。
 - 主稿の標準対、定義10.4の共通 brane、穿孔側の全余芯の形式変形を区別する。第10–11節の幾何的入力を点検し、零特殊化の像の生成範囲を保つ。全圏の曲率付き延長と同変比較は別問題である。二枝の局所計数では、正規化した円板と余接ファイバーを境界とする wrapped 演算、局所次数と Floer の向きを区別する。三因子と三次元の個別の応用は toric4-mirror を参照する。
