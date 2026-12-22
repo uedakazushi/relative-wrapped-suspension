@@ -1,0 +1,365 @@
+% !TeX root = ../relative-wrapped-suspension.tex
+\section{多項式係数での幾何的懸垂定理}\label{sec:ring-geometric-suspension}
+
+\subsection{周回次数を用いた多項式化}
+
+$t$ 進の解を非零値で評価するために用いるのは、射の鎖群の有限性ではなく、
+零次のコホモロジーと全空間のコホモロジーの周回次数の下界である。
+
+\begin{lemma}\label{lem:ring-homogeneous-completion}
+$C$ を直和周回次数付きの $B$ 複体とし、$\ell(t)=m>0$、
+各項は斉次な基底を持つ自由加群とする。
+\[
+ C^\natural=\bigoplus_{\ell\in\Z}\varprojlim_{q}(C/t^q C)_{\ell}
+\]
+と置く。$H(C)$ の周回次数が下に有界なら $C\to C^\natural$ は擬同型である。
+このとき $H(C/tC)$ の周回次数も下に有界である。
+この条件が全ての射に成り立ち、曲率零で厳密単位を持ち、
+零への特殊化で各単位の類が非零の圏は、射を $H(C/tC)\otimes_\C B$ とし、
+零次で極小な斉次模型と $B$ 上で準同値である。
+この比較は各 $t=\lambda$ への導来係数変更と可換である。
+\end{lemma}
+\begin{proof}
+重み $\ell$ を固定する。$t^q$ の長完全列では
+$H(C)_{\ell-mq}$ が十分大きい $q$ で消えるので、
+$H(C)_\ell\to H(C/t^qC)_\ell$ はやがて同型になる。
+各項の塔は全射で、コホモロジーの塔は安定する。
+従って逆極限との比較が得られる。$q=1$ の同じ長完全列で
+$H(C)_\ell$ と $H(C)_{\ell-m}$ が消える範囲では $H(C/tC)_\ell$ も消える。
+積、微分、高次積の全ては $t$ 進連続に延び、斉次部分の直和を保つ。
+
+次に基底を用いて $t$ 進完備化の係数を $C/tC$ に取り、
+零次の収縮を周回次数を保って選ぶ。
+命題\ref{prop:ring-mixed-form}の移送を行うと、演算と比較写像は
+斉次になる。$H(C/tC)$ の下界により、出力がこの空間の完備化に入るとき、
+総周回次数 $\ell$ の係数は $\ell-mq$ の成分を使うので各入力に対して有限和である。
+出力が元の鎖の完備化に入るときも少なくとも $C^\natural$ に入る。
+収縮の恒等式は斉次な直和に制限でき、比較はそこで擬同型である。
+直和への制限は各射で $t-\lambda$ 捩れを生じないから、
+各項で $t-\lambda$ は単射である。従って $B/(t-\lambda)$ の長さ一の自由分解で
+係数変更を計算すれば通常の特殊化に擬同型となり、鎖群の有限生成性は要らない。
+単位はコホモロジーの代表に含める。
+\end{proof}
+
+$\mathcal H_t$ を $\mathcal R_{n,t}$ の $B_i,L_i$ 上の部分圏、
+$\mathcal K_t$ を第\ref{sec:ring-whole}節の $G_i,\widehat L_i$ 上の部分圏とする。
+ここで $\widehat L_i$ は命題\ref{prop:ring-whole-cone}の錐である。
+$\mathcal H_t$ は命題\ref{prop:ring-telescope}から補題の仮定を満たす。
+$\mathcal K_t$ についても、全空間と零で $X^m$ はこれらの対象上で零射である。
+実際、全空間では補題\ref{lem:ring-whole-support}を使い、
+零では $G_i^0,S_i$ の記述を使う。各射のコホモロジーは
+第\ref{sec:ring-whole}節の有限中心環上有限生成である。
+$X^m$ を除いた中心の生成元 $Y^{2m},t$ は正の周回次数を持ち、
+$n=2$ の $U=XY,(1+U)^{-1}$ は周回次数零である。
+従って周回次数に下界がある。なお、零での射の各二重次数成分は有限次元である。
+実際、始域を有限自由分解、終域を $e_iR_n/(e_i X R_n)$ または $S_i$ にすれば
+$Y$ の一つの指数しか各枠に現れない。
+
+\begin{proposition}[多項式係数上のラベル付き比較]\label{prop:ring-geometric-mixed}
+$n\ge2$ で、二つの次数を保ち、任意の $t$ の値への特殊化と両立する
+$B$ 線形の準同値
+\[
+         \mathcal H_t\simeq\mathcal K_t,\qquad
+     B_i\longleftrightarrow G_i,\quad L_i\longleftrightarrow\widehat L_i
+\]
+がある。
+\end{proposition}
+\begin{proof}
+\emph{球面だけでの比較。}
+補題\ref{lem:ring-homogeneous-completion}により両側で多項式模型を取る。
+球面だけの零次の極小射は単位、最高次類、順逆の一矢であり、
+全空間でも次数一の微分は存在しない。
+$t=1$ で左辺は命題\ref{prop:ring-telescope}から絶対圏の当該球面に、
+右辺は定理\ref{thm:ring-whole}、命題\ref{prop:ring-whole-cone}および
+定理\ref{thm:ring-all-lg}から同じ球面に同定される。
+従ってラベル付き極小模型の同型がある。
+その成分に式\eqref{eq:ring-all-d}の $t^w$ を掛けると逆写像も含めて多項式である。
+両模型の積の各係数も斉次性から一つの $t^w$ に比例するから、
+$t=1$ での全ての恒等式が多項式環上で成立する。
+これは同時に、幾何的局所化後の球面部分が
+定理\ref{thm:ring-all-n}の交点変形であることを示す。
+
+\emph{二重中心化と零次の整合。}
+命題\ref{prop:ring-outward}により零次の二重次数付き混合模型には
+ラベル付き同型がある。また補題\ref{lem:ring-thick-dual}を
+補題\ref{lem:ring-restriction}の証明の二つの随伴に使うと、
+各 $w$ について
+\[
+ CC^\bullet(\mathcal H_0)_{[w]}\longrightarrow CC^\bullet(\mathcal A)_{[w]}
+\]
+は全射擬同型となる。ここでは $n=2$ でもよい。
+このときも零次の同型を、先に得た球面の同型の零次に合わせられる。
+実際、補題\ref{lem:ring-mixed-lift}の証明のうち、
+一次成分の調整には $X_i,Y_i$ の定数倍を使う。
+$n=2$ ではこの操作のためだけに局所化前の $R_{2,0}$ を使う。
+$G_i^0,S_i$ 上の射は局所化によって変わらない。
+どちらの終域でも $XY$ が零に作用し、始域は有限自由分解だからである。
+残りの対数の持ち上げには上の制限擬同型を使う。
+各二重次数は有限次元であり、$G_i^0$ の周回次数零の自己射には
+恒等以外残らない。実際、$a_i$ の双対には $Y^b$、
+$c_i$ の双対には $Y^b$ にさらに周回次数一を加えたものが対応する。
+従って零入力項の問題もなく、同補題の指数が使える。
+
+\emph{延長と多項式への復帰。}
+球面上で得た同型を零次で合わせてから他の列へ恒等で延長して共役する。
+球面上の構造と混合の零次が一致したので、
+定理\ref{thm:ring-extension}の核内での帰納法を上の制限に適用し、
+$t$ 進の混合模型の同型を得る。
+この同型および逆は正の $t$ 次数の零入力項を持たない。
+実際、そのような項の周回次数は $-mq<0$ だが、
+零次で各 $G_i^0,S_i$ の自己射の周回次数は非負である。
+最後に全ての対象対で剰余の射の周回次数に下界があるから、
+固定した斉次入力では比較写像と逆も多項式となる。
+零入力がないので合成には有限個の分割しか要らない。
+これで $B$ 上の同型を得る。
+\end{proof}
+
+\begin{theorem}[一因子の相対 wrapped ミラー定理]\label{thm:ring-geometric-lg}
+$n\ge2$ の定義\ref{def:ring-geometric}の圏について、次の $B$ 線形完全同値がある。
+\[
+ \mathcal W_{\mathrm{rel}}(M_n,D_n)
+   \ \simeq\ \mathcal P_{n,t}\ \simeq\ \mathcal M_{n,t}.
+\]
+これらは $A_\infty$ 森田同値から誘導される。
+外向き thimble は $G_i$、環状の球面は $K_i^{(n)}$ に対応する。
+任意の有限個の共通の brane を加えても同じ結論が成り立つ。
+$t=\lambda\ne0$ での生成対象の特殊化は充填側の全 wrapped 圏を与える。
+$t=0$ では穿孔側で $X^m$ が冪零に作用する部分を与える。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:ring-geometric-generation}と定理\ref{thm:ring-whole}の両方で
+命題\ref{prop:ring-geometric-mixed}の対象が分裂生成する。
+従ってこの比較を有限捻りと直和因子に延ばせばよい。
+非零の二点の間は、両係数の比の $m$ 乗根を使う周回次数の作用で結べる。
+生成の議論は共通の brane の任意の有限族に適用できる。
+従って対象集合を増やすときは、同じ $B_i,L_i$ の全射を使う充満部分圏から
+それぞれの完全包を復元できる。
+\end{proof}
+
+\begin{remark}
+命題\ref{prop:ring-surface-test}との関係を明記する。
+曲面で正則性の検査を要したのは、零次の穿孔側の\emph{全て}の余芯を
+固定して曲率を許す問題である。ここで直接数えた共通の対象には、
+$U$ 進完備化で失われる支持を持つものはない。
+したがって曲面の幾何的相対圏の計算にはその検査が不要であり、
+計算から全余芯の貼り方の正則性を逆に結論することもできない。
+\end{remark}
+
+\subsection{一変数の圏の Serre 関手と懸垂}\label{sub:ring-orbit}
+
+全空間には曲率零の生成系だけを使う懸垂の表示もある。
+この項では $n\ge2$、$B=\C[t]$ とし、$A$ は $X_i$ だけの閉路の
+$B$ 上の経路代数とする。式\eqref{eq:ring-whole-G}を $A$ 上で書いたものを
+$J_i^X$ とし、これらの有限直和、シフト、錐および同型な自由枠表示からなる
+$D^2=t X^m$ の dg 圏を $\mathcal J$ とする。
+ここでは有限個の斉次な自由枠を明示した小さい模型を使う。
+
+$s_i=2-n-d_i$ と置く。$\mathcal J$ の自己同型 $F_n$ は、
+右の頂点 $i$ の自由枠 $v$ を頂点 $i+1$、次数 $|v|-s_i$ に移し、
+微分と射の各係数では $X$ の指数を保って両端点を一つ進める。
+実際、$X_i$ を $X_{i+1}$ に替えたときの次数差は
+$d_{i+1}-d_i=s_i-s_{i+1}$ だから、行列の次数は変わらない。
+微分と合成を保ち、逆の操作もある。また
+\begin{equation}\label{eq:ring-orbit-shift}
+ F_n J_i^X\simeq J_{i+1}^X[s_i],\qquad F_n\simeq [2-n]\circ F_2 .
+\end{equation}
+第一の同型では $a_i$ の像はそのまま、$c_i$ の像に $(-1)^{s_i}$ を掛ける。
+第二の同型では各枠に $(-1)^{(2-n)|v|}$ を掛ける。
+$A$ が偶次数なので後者は右線形であり、次数 $q$ の射のシフトに付く
+$(-1)^{(2-n)q}$ もこの符号で吸収される。
+
+$\mathcal O_n$ を $\mathcal J$ と同じ対象を持ち、射と合成を
+\[
+ \Hom_{\mathcal O_n}(M,N)=
+ \bigoplus_{b\ge0}\Hom_{\mathcal J}(F_n^b M,N),\qquad
+ g_c*f_b=g_c\circ F_n^c(f_b)
+\]
+とする dg 圏とする。各項に $F_n^{-b}$ を施すと
+Fan--Keller--Qiu \cite[定義3.5]{FKQ} の $F_n^{-1}$ による
+左 lax 商の式となる。負の冪まで足して構造射を可逆にはしない。
+$\mathcal J$ の冪等完備化を先に取っても、既存の対象間の射は同じで、
+新しい対象は第零成分の射で従来の対象の直和因子となるから、最後の完全包は変わらない。
+Serre 関手の表示では周回次数を忘れる。$Y^b$ による後述の射の同型に
+周回次数を付けるときは $F_n$ で枠の周回次数を一つ下げる。
+
+\begin{theorem}\label{thm:ring-orbit}
+$\mathcal J$ の $J_i^X$ 上の極小模型は定理\ref{thm:ring-all-n}の $\mathcal D_t$ である。
+$\mathcal J$ は $B$ 上の相対 Serre 関手 $\mathbb S=F_2[1]$ を持ち、
+$F_n\simeq\mathbb S[1-n]$ である。
+さらに
+\[
+ H^0\operatorname{Perf}(\mathcal O_n)\simeq\mathcal P_{n,t},
+ \qquad J_i^X\longleftrightarrow G_i
+\]
+が成り立つ。従って次元を一つ上げるには、同じ一変数の圏で
+$F_n$ を $F_n[-1]$ に替えればよい。
+各点で同じ式を用いると、非零点では $\mathcal P_{n,\lambda}$、
+零点では $\thick(G_i|_{t=0}\mid 0\le i<m)$ が得られる。
+\end{theorem}
+
+\begin{proof}
+$J_i^X$ の行列計算は、命題\ref{prop:ring-koszul-hom}で
+$y$ の因子を除いたものである。実際、$X^a$ の両端点の条件は
+一変数の指標条件であり、一周のシフトは $[-2]$ である。
+$\partial\epsilon_x=x$、
+$U=\iota_x-tx^{m-2}\epsilon_x$ の二つの式 $\partial U=0$、
+$U^2=-t x^{m-2}$ から、$1,U$ の二種だけがコホモロジーに残る。
+従って標準の分裂を取り、添字を持ち上げて次数一の順矢を $r$ 本入力すると、
+出力次数は二で、終点 $i+r$ にこの次数があるのは $r=m$ のみである。
+定理\ref{thm:ring-koszul-cycle}の定義系は $x$ だけを使うから、
+同じ規約で $b_m=-t$ 倍の単位を得る。
+
+相対 Serre 双対性を鎖上で確かめる。
+$A^\pm=A[(X^m)^{-1}]$、$Q=A^\pm/A$ と置く。
+$M,N\in\mathcal J$ に対し、次の射複体の自然な同型がある。
+\[
+ \Hom_A(N,F_2 M\otimes_A Q)
+ \ \simeq\ \Hom_B\big(\Hom_A(M,N),B\big).
+\]
+左辺の $g$ と $f:M\to N$ を組にし、$gf$ の各対角成分で
+頂点 $i$ から $i+1$ への $X^{-1}$ の係数を取り、
+対応する枠 $v$ の符号 $(-1)^{|v|}$ を付けて足す。
+実際、$X^a$ は $X^{-a-1}$ と対をなし、$F_2$ による枠の次数の
+増加 $d_i$ は $X^{-1}$ の次数 $-d_i$ と相殺する。
+各次数で有限自由なので完全対である。
+行列単位で確認すれば、この跡は
+$\operatorname{tr}_M(gf)=(-1)^{|f||g|}\operatorname{tr}_N((F_2 f)g)$
+を満たす。実際、指数の和が $-1$ である条件は順によらず、
+そのとき両方の射の偶奇は枠の偶奇の差に等しい。
+これを微分の行列にも用いれば、射複体と双加群の同型である。
+生成対象間の $\Hom_A(M,N)$ は上の Koszul 分裂により、
+有界な有限自由複体と $B$ 線形鎖ホモトピー同値である。
+この性質は有限直和、シフト、錐で保たれる。従ってここでの通常の
+$B$ 線形双対は導来双対を計算する。
+一方 $J_i^X$ は $X^m$ の可逆化で $a_i\mapsto c_i X_i^{-1}$、
+$c_i\mapsto0$ により収縮する。ここで $X_i^{-1}=e_{i+1}X^{-1}e_i$ である。
+従って $A\to A^\pm\to Q$ の短完全列から左辺は
+$\Hom_A(N,F_2M)[1]$ と自然に擬同型である。
+これが所要の双対性である。
+
+最後に、まず局所化前の $S=B\otimes R_{n,0}$ を使う。
+対象を $M\otimes_A S$ に送り、射の $b$ 成分の各係数に右から
+$Y^b$ を掛けると、射複体上の同型
+\[
+ \bigoplus_{b\ge0}\Hom_A(F_n^bM,N)
+ \xrightarrow{\ \sim\ }\Hom_S(M\otimes_A S,N\otimes_A S)
+\]
+を得る。これは単項式基底による一意な分解であり、
+源の枠の次数の変更を $Y^b$ の次数が相殺する。
+$Y^c$ を右側の係数の $X$ の冪の右へ通すと両端点が $c$ だけ進むので、
+合成はちょうど $g_c\circ F_n^c(f_b)$ となる。
+微分の行列は $b=0$ であるから、射の微分も保つ。
+特に $F_n J_{i-1}^X\simeq J_i^X[\beta_i]$ の同型を
+$b=1$ の射として使うと、式\eqref{eq:ring-orbit-shift}の第一の符号により
+命題\ref{prop:ring-whole-cone}の $N_i$ が得られる。
+その錐は球面の表示である。
+
+定理\ref{thm:ring-whole}の生成から全空間と非零点で結論を得る。
+零点ではこの関手の像が生成する部分を取る。
+$n=2$ での $1+XY$ の局所化は全空間と非零点では
+系\ref{cor:ring-whole-localization}により許される。
+零点でも $G_i|_{t=0}\simeq e_iR_{2,0}/e_i X R_{2,0}$ には $XY$ が零に作用し、
+有限自由な源からの射複体には中心局所化が可換なので、
+これらが生成する部分圏に関する結論は変わらない。
+\end{proof}
+
+
+\begin{corollary}[一周と次元の識別]\label{cor:ring-serre-period}
+$\mathbb S^m\simeq[m-2]$、$F_n^m\simeq[-((n-2)m+2)]$ である。
+特に任意の $i$ について
+\[
+ \bigoplus_k\Hom^k(B_i,B_i)
+\]
+は $B$ 上、次数 $-q((n-2)m+2)$ と
+$-1-(m-1)(n-2)-q((n-2)m+2)$
+にそれぞれ一つの自由生成元を持つ。ただし $q\ge0$ とする。従って一つの外向き thimble の自己射で次元が分かる。
+\end{corollary}
+\begin{proof}
+$F_2$ を $m$ 回施すと、全ての枠は次数が二増え、行列は変わらない。
+従って $F_2^m=[-2]$ である。
+残る計算には $F_n^b J_i^X$ から $J_i^X$ への射を使う。
+頂点が一致する $b=mq$ の場合に単位が寄与し、
+頂点が一つ手前の $b=mq+m-1$ の場合に順矢が寄与する。
+後者では、始点の頂点は $i-1$ であるから、順矢の次数は
+$1-d_{i-1}$、最初の $m-1$ 回でのシフトの和は
+$-(m-1)(n-2)-(2-d_{i-1})$ である。これらを加えればよい。
+\end{proof}
+
+\subsection{幾何的な二つの次数からの復元}
+
+最後に、前項で入力した一変数の圏そのものを各次元の幾何から取り出す。
+これは余芯代数を別途与えられたと仮定しない定式化である。
+定義\ref{def:ring-geometric}で $B_i$ のみを残し、
+補題\ref{lem:ring-homogeneous-completion}の零次で極小な模型を $\mathcal B$ とする。
+各 $i\to j$ の $t=0$ の射 $a$ に
+\begin{equation}\label{eq:ring-b-length}
+ b(a)=\frac{2(j-i-\ell(a))/m+\ell(a)-|a|}{n-1}
+\end{equation}
+を与える。斉次な自由基底を持ち上げ、$b\ge l$ の基底で生成される
+$B$ 部分加群を $\mathcal F^l$ とする。$t$ 自体は濾過次数零に置く。
+
+\begin{theorem}[相対 wrapped 深谷圏の懸垂]\label{thm:ring-geometric-suspension}
+$n,N\ge2$ とする。$\mathcal F$ は乗法的な減少濾過であり、
+$\mathcal B/\mathcal F^1$ はラベル付きで $\mathcal D_t$ と準同値である。
+この商を有限直和、シフト、錐で閉じた dg 模型を前項の $\mathcal J$ とし、
+その $B$ 線形相対 Serre 関手を
+$\mathbb S$ とする。次の同値がある。
+\begin{equation}\label{eq:ring-real-suspension}
+ \mathcal W_{\mathrm{rel}}(M_N,D_N)
+ \simeq H^0\operatorname{Perf}
+ \left(\mathcal J,\quad
+ (P,Q)\longmapsto
+ \bigoplus_{b\ge0}\Hom_{\mathcal J}
+       ((\mathbb S[1-N])^bP,Q)\right).
+\end{equation}
+右辺の dg 表示と合成には定理\ref{thm:ring-orbit}のものを用いる。
+特に一回の懸垂 $N=n+1$ では、次元 $n$ での自己関手を $[-1]$ だけずらす。
+外向き thimble の像は商の各頂点であり、環状の球面は
+第 $1$ 成分の構造射の錐である。比較は多項式環上で成り立ち、
+生成対象での係数変更と両立する。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:ring-geometric-mixed}と定理\ref{thm:ring-orbit}の標準模型を使う。
+零次の $i\to j$ の射を、始域に $G_i^0$ の二項分解を用い、
+終域を $e_jR_n/(e_j X R_n)$ として計算する。
+$a_i,c_i$ の一方を $Y^b$ の頂点成分に送る二種の射を
+$\varepsilon=0,1$ で表す。両者の次数は
+\[
+ \ell=b+\varepsilon,\qquad
+ |a|=2(j-i-\ell)/m-(n-2)b+\varepsilon .
+\]
+従って式\eqref{eq:ring-b-length}は $Y$ の個数である。
+局所化前の標準模型の微分は $Y$ の個数を保ち、積ではこれが加わる。
+二重次数とこの個数を保って収縮を選んで移送すれば、
+全ての演算で出力の $b$ は入力の $b$ の和となる。
+$b=0$ の部分は正確に一変数の模型である。次元二での局所化前後の
+比較は定理\ref{thm:ring-orbit}の末尾の通りである。
+
+任意の二重次数付き極小剰余模型の間の斉次な同型を取る。
+零入力は自己射の周回次数から消える。
+$r\ge1$ 個の入力の $\varepsilon$ の和を $p$、出力の値を $\varepsilon'$、
+係数を $t^q$ とする。比較写像の次数は $1-r$ だから
+\[
+ \begin{split}
+ (n-1)(p-\varepsilon')&=r-1+((n-2)m+2)q,\\
+ (n-1)(b_{\mathrm{out}}-\textstyle\sum b_{\mathrm{in}})&=r-1-(m-2)q .
+ \end{split}
+\]
+$q>0$ なら $p-\varepsilon'\le r$ から
+$(n-2)(r-mq)\ge 2q-1$ となる。
+$n=2$ では不可能で、$n>2$ では $r\ge mq+1$ である。
+従って第二式の右辺は常に非負で、零は $r=1,q=0$ に限る。
+同型と逆がともに濾過を保ち、随伴次数では零次の線形成分しか残らない。
+特に基底の持ち上げの違いも、この式を $r=1$ で使えば結論を変えない。
+標準模型の乗法性と第零段の商の記述は幾何側の模型に移る。
+あとは定理\ref{thm:ring-orbit}を次元 $N$ で適用し、
+定理\ref{thm:ring-geometric-lg}と合成すればよい。
+\end{proof}
+
+\begin{remark}
+この定理では、自己関手を変えた後に射複体を作り直してから完全包を取る。
+元の全対象と全ての射を同時に移す完全関手は仮定していない。
+命題\ref{prop:ring-marked-obstruction}は穿孔側の全余芯を指定した場合の
+障害である。ここではその余芯のうち共通の brane でないものを
+零ファイバーに付け加えていない。
+\end{remark}

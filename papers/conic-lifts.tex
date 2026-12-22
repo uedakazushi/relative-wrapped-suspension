@@ -1,0 +1,101 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[top=23mm,bottom=24mm,left=24mm,right=24mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{145276}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tw}{\operatorname{Tw}}
+\newcommand{\thick}{\operatorname{thick}}
+\setlength{\emergencystretch}{2em}
+\title{円錐曲線束の二枝と正則円板の持ち上げ}
+\author{}
+\date{2026年12月23日\quad v0.1\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+円錐曲線束 $uv=f$ において、境界で $|u|=|v|$ と位相の一点固定を課した
+正則円板の持ち上げを調べる。同時零点があるときの線形化の余核を底の変形の
+ジェットで記述し、重根を含む射影の次数を計算する。
+底に境界節が現れるときの極限と首でのエネルギーを制御する。
+零点への多項式重み付きの計数を、任意の係数環上の有限平坦な分解代数の
+トレースと一つの行列式で表す。
+\end{abstract}
+
+\section{序}
+$D=(f=0)\subset Y$ を滑らかな因子とし、$X=(uv=f(y))$ 上で
+$v$ に重み $1$、$u$ に重み $-1$ を与える。
+$E_u=(u=0), E_v=(v=0)$ の両方を除くと、$v$ を座標として
+$(Y\setminus D)\times\C^*$ を得る。$E_u,E_v$ との交点にそれぞれ
+$a,b$ を、$v$ の正の一周に $s$ を掛ける。底の交点変数 $h$ を
+どう置き換えればよいだろうか。
+
+Lekili--Segal \cite[\S\S1.5--1.6, Conjecture E]{LS}
+の予想は、特異値の近くで同変圏と因子の相対圏とを結びつける。
+二枝を区別した局所的な候補は
+\[
+ h=a+bs .
+\]
+両枝の重みを $1$ にすれば $s=-1$ で消える。
+この式を得るために、まず横断的な円板に対する
+Auroux \cite[Lemma~7, Corollary~8]{AurouxTori} の計数と、
+Pascaleff \cite[\S6.3]{PascaleffBinodal} の切断の積における二項係数を出発点とする。
+単純零点二つを別々の枝に一つずつ配ると二通りだが、
+それらが合流すると解は一つになる。ここで失われるものは
+線形化の全射性である場合があり、幾何的点の個数は計数に使えない。
+
+本稿では衝突も含めて分岐写像の局所次数を用いる。
+定理\ref{thm:branch-jets}が横断性を判定し、命題\ref{prop:branch-neck}が
+与えられた退化上での積公式を与える。
+定理\ref{thm:branch-trace}は重複度の計算を任意の基底変更と両立させる。
+この三つの記述の組合せの初出性は未確認である。
+円境界で位相を一点固定した問題と、開いた余接ファイバーの間の弦を
+指定する問題には異なる境界条件がある。
+後者での向き、継続、曲率付き演算の全体と生成の比較は未解決である。
+
+\input{sections/branch-model}
+\input{sections/branch-trace}
+
+\begin{thebibliography}{9}
+\bibitem{AurouxTori} D.~Auroux,
+\emph{Infinitely many monotone Lagrangian tori in $\mathbb R^6$},
+\href{https://arxiv.org/abs/1407.3725}{arXiv:1407.3725}.
+\bibitem{LS} Y.~Lekili and E.~Segal,
+\emph{Equivariant Fukaya categories at singular values},
+\href{https://arxiv.org/abs/2304.10969}{arXiv:2304.10969}.
+\bibitem{PascaleffBinodal} J.~Pascaleff,
+\emph{Floer cohomology in the mirror of the projective plane and a binodal cubic curve},
+\href{https://arxiv.org/abs/1109.3255}{arXiv:1109.3255}.
+\end{thebibliography}
+\end{document}

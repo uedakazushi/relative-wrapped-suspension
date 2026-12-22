@@ -1,0 +1,294 @@
+% !TeX root = ../conic-lifts.tex
+\section{円境界を持つ正則円板の持ち上げ}\label{sec:branch-model}
+
+二枝への交点を区別したときの係数を、パラメータ付き正則円板について求める。
+横断的な $m$ 点から $2^m$ 通りの持ち上げを得ること、二項係数、
+向きと正則性の比較には Auroux のトーラスの計算
+\cite[Lemma~7, Corollary~8]{AurouxTori} がある。
+Pascaleff \cite[\S6.3]{PascaleffBinodal} は切断間の Floer 積に現れる
+二項係数を Lefschetz ファイブレーションの退化から求めている。
+ここでは共通零点を許し、分岐の局所次数、正則性を決めるジェット、
+境界の節で二成分に分かれるときの収束を一緒に記述する。
+
+\subsection{零因子の和と正規化}
+
+$\Delta$ を開単位円板とし、$\ell\ge 1$, $0<\alpha<1$ とする。
+閉円板上で $C^{\ell,\alpha}$ 級、内部で正則な関数の Banach 空間を
+$\mathcal A$ とする。境界で零にならず内部の零点の総数が重複込みで
+$m$ の開集合を $\mathcal A_m$ と書く。
+$\mathcal S_m=\operatorname{Sym}^m(\Delta)$ を全根が $\Delta$ にある
+次数 $m$ のモニック多項式の空間と同一視する。$\mathcal S_0=\{1\}$ とする。
+$g\in\mathcal A_m$ の零因子を表す多項式を $Z(g)$ とする。
+$p+q=m$ に対して
+\[
+  \sigma_{p,q}\colon \mathcal S_p\times\mathcal S_q\longrightarrow
+  \mathcal S_m,\qquad (P,Q)\longmapsto PQ
+\]
+を考える。境界の一点で円作用の位相を固定して
+\[
+ \mathcal L_{p,q}=
+ \{(u,v)\in\mathcal A_p\times\mathcal A_q:
+    |u|=|v|\ \text{on }\partial\Delta,\ v(-1)>0\}
+\]
+と置く。最後の条件は $v(-1)\in\mathbb R_{>0}$ の意味である。
+
+\begin{proposition}\label{prop:branch-chart}
+実滑らかな座標により、積写像 $\mathcal L_{p,q}\to\mathcal A_m$ は
+\[
+  \sigma_{p,q}\times\operatorname{id}_{\mathcal A_0}\colon
+  \mathcal S_p\times\mathcal S_q\times\mathcal A_0
+  \longrightarrow\mathcal S_m\times\mathcal A_0
+\]
+になる。これは固有な写像である。有限次元部分の複素向きで測った
+$(P,Q)$ での局所次数は
+\[
+ d(P,Q)=\prod_{\zeta:\,P(\zeta)Q(\zeta)=0}
+ \binom{\operatorname{ord}_\zeta P+\operatorname{ord}_\zeta Q}
+       {\operatorname{ord}_\zeta Q}
+\]
+であり、積は相異なる根にわたる。
+\end{proposition}
+
+\begin{proof}
+$\mathcal A_m\simeq\mathcal S_m\times\mathcal A_0$ の座標を
+$(Z(g),g/Z(g))$ とする。滑らかさは積 $(G,H)\mapsto GH$ の
+微分が同型であることからも分かる。実際、任意の $\dot g$ に対し
+$\dot g/H$ と $G$ の各根で重複度未満のジェットが一致する次数 $m$ 未満の
+多項式 $\dot G$ が一意に存在し、
+$\dot H=(\dot g-H\dot G)/G$ は $\mathcal A$ に属する。
+逆の有界性は有界逆写像定理による。
+
+$P=Z(u)$、$Q=Z(v)$、$H=uv/(PQ)$ とする。
+逆にこの三つを与え、$g=PQH$ と置く。
+$Q^\#(z)=\prod_{\xi:\,Q(\xi)=0}(1-\bar\xi z)$ とする
+（ここでは重複度を込める）。$c_Q=Q(-1)/Q^\#(-1)$ と置く。
+$\log |g|/2$ の境界値の調和延長を実部とし、虚部を $-1$ で
+零に規格化した正則関数の指数を $O_g$ と書く。
+円上の共役関数作用素の H\"older 空間での有界性から $O_g$ は
+$g$ に実滑らかに依存する。このとき
+\[
+  v=c_Q^{-1}(Q/Q^\#)O_g,\qquad u=c_Q P H Q^\#/O_g .
+\]
+$Q^\#$ の係数は $Q$ の係数の複素共役から得られるため、
+根を順序付ける必要はない。同じ $Q$ を持つ二解の $v$ の比は
+零点がなく境界で絶対値が一であるから定数で、位相の条件から一となる。
+
+$\mathcal S_m$ のコンパクト集合上では全ての根がある
+半径 $1$ 未満の閉円板に入る。因子の根にも同じことが成り立つので
+$\sigma_{p,q}$ は固有であり、恒等写像との積も固有である。
+相異なる根を互いに交わらない小円板で分離し、各円板内で根を
+単純に分解する。近くの $(P,Q)$ の選択数は表示した積である。
+各選択で二因子は互いに素であり微分は複素線形同型になるので
+各符号は正である。これが局所次数を与える。
+\end{proof}
+
+\begin{corollary}\label{cor:branch-weights}
+$v$ の正の周回に $s$、$u,v$ の零点一つにそれぞれ $a,b$ を対応させる。
+任意の $g\in\mathcal A_m$ について
+\[
+ \sum_{p+q=m}\ \sum_{\substack{PQ=Z(g)\\ \deg Q=q}}
+   d(P,Q)a^p b^q s^q=(a+bs)^m .
+\]
+\end{corollary}
+\begin{proof}
+偏角の原理から $v$ の周回数は $q$ である。
+各根で二項定理を用いて掛け合わせればよい。
+\end{proof}
+
+例えば $g=z^2$ の混合項は一個の持ち上げ $P=Q=z$ から来る。
+その局所次数は $2$ である。二つの相異なる正則解を数えたことにはならない。
+
+\subsection{共通零点における線形化}
+
+$Y$ を複素多様体、$f:Y\to\mathbb C$ を $0$ が正則値の正則関数、
+$D=f^{-1}(0)$、$L\subset Y\setminus D$ を滑らかな極大全実部分多様体とする。
+\[
+ X=\{(y,u,v):uv=f(y)\},\qquad
+ \widetilde L=\{y\in L,\ |u|=|v|\}\subset X
+\]
+と置く。$\widetilde L$ は極大全実である。実際、接空間に含まれる
+複素直線は射影により $TL$ に入るから垂直でなければならず、
+垂直な実接空間は円の接線である。
+$w:(\bar\Delta,\partial\Delta)\to(Y,L)$ は閉円板上 $C^{\ell,\alpha}$ 級の正則円板、
+$g=f\circ w\in\mathcal A_m$、$\widetilde w=(w,u,v)$ は上の正規化をした
+持ち上げとする。円板のパラメータは固定する。実 Cauchy--Riemann
+作用素の線形化をそれぞれ $D_w$、$D_{\widetilde w}^{\mathrm{pin}}$ と書く。
+後者には $\operatorname{Im}(\dot v/v)(-1)=0$ を課す。
+定義域は $C^{\ell,\alpha}$ 級の境界条件付き切断、
+値域は $C^{\ell-1,\alpha}$ 級の $(0,1)$ 形式とする。
+
+\begin{theorem}\label{thm:branch-jets}
+$G=Z(g)=PQ$、$R=\gcd(P,Q)$ とする。実ベクトル空間の完全列
+\[
+\begin{aligned}
+ 0\longrightarrow &\ker D_{\widetilde w}^{\mathrm{pin}}
+ \longrightarrow\ker D_w\oplus T_P\mathcal S_p\oplus T_Q\mathcal S_q
+ \xrightarrow{\ \Psi\ } T_G\mathcal S_m\\
+ \longrightarrow &\operatorname{coker}D_{\widetilde w}^{\mathrm{pin}}
+ \longrightarrow\operatorname{coker}D_w\longrightarrow 0,
+ \\
+ \Psi(\xi,\dot P,\dot Q)&=Q\dot P+P\dot Q-dZ_g(df\circ\xi)
+\end{aligned}
+\]
+がある。特に正規化の後で両作用素の実指数は等しい。
+持ち上げが正則、すなわち線形化が全射になるための必要十分条件は、
+$D_w$ が全射で、さらに
+\[
+ \ker D_w\longrightarrow\mathbb C[z]/(R),\qquad
+ \xi\longmapsto (df\circ\xi)\bmod R
+\]
+が実線形全射になることである。右辺は共通零点での
+$\min(\operatorname{ord}P,\operatorname{ord}Q)$ 未満のジェットで読む。
+\end{theorem}
+
+\begin{proof}
+いったん等式 $uv=f(w)$ を外し、境界での等絶対値と一点の位相条件だけを
+残す。$(u,v)$ のこの作用素 $D_{\mathrm{pair}}$ は全射である。
+任意の右辺に対して境界条件なしの $\bar\partial$ 方程式を解き、
+$\dot u$ に $u$ と正則関数の積を加える。その正則関数の実部の境界値を
+指定して $\operatorname{Re}(\dot u/u-\dot v/v)=0$ を満たせる。
+$\dot v$ に $iv$ の実定数倍を加えれば位相の条件も満たせる。
+
+周囲の作用素 $D_w\oplus D_{\mathrm{pair}}$ から、境界条件のない複素数値関数上の
+$\bar\partial$ への写像を
+\[
+ (\xi,\dot u,\dot v)\longmapsto v\dot u+u\dot v-df\circ\xi
+\]
+で与える。値域の形式にも同じ束写像を用いる。全ての係数は
+正則な束写像なので図式は可換である。この写像は定義域でも値域でも
+全射である。内部では $X$ の滑らかさから局所右逆を取れる。
+境界の襟で所与の関数 $\psi$ に対して $\xi=0$ とし、
+$\dot v/v=\operatorname{Re}(\psi/g)/2$、
+$\dot u/u=\psi/g-\dot v/v$ とすれば境界条件も満たす。
+実の分割関数で貼ればよい。従って核の作用素は
+$D_{\widetilde w}^{\mathrm{pin}}$ であり、商は全射な自由境界の
+$\bar\partial$ である。
+
+この短完全列の核・余核の列で、$\ker D_{\mathrm{pair}}$ は命題
+\ref{prop:branch-chart} の座標の接空間となる。境界条件の線形化を満たす
+正則切断が全てこの接空間に入ることは、同じ座標に自由な関数
+$\rho=\log|v|-\frac12\log|uv|$ と位相 $v(-1)/|v(-1)|$ を追加すれば分かる。
+逆写像では $O_g$ の実対数境界値に $\rho$ を足し、$v$ に位相を掛け、
+$u$ にその逆を掛ければよい。
+商の核 $\mathcal A$ にも $(G,H)$ の接座標を使い、両辺で恒等となる
+$\dot H$ を消去すると所望の列になる。
+
+$\dot P,\dot Q$ の像は次数 $m$ 未満の $R$ の倍数全体である。
+実際、斉次方程式の解は
+$(\dot P,\dot Q)=((P/R)A,-(Q/R)A)$、$\deg A<\deg R$ であり、
+次元を比較すればよい。$dZ_g$ は $H$ で割って $G$ を法として
+剰余を取る操作で、$H$ は $R$ を法として可逆である。これで判定を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:branch-degree}
+正則な底の円板の向き付きモジュライ空間の成分 $M$ 上で、
+$Z(f\circ w)$ が $\sigma_{p,q}$ と横断的とする。正規化した持ち上げの空間
+$\widetilde M_{p,q}$ は同次元の滑らかな多様体であり、
+$M$ の向きと対称積の複素向きから定めるファイバー積の向きに関して
+射影は固有で次数 $\binom{m}{q}$ を持つ。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:branch-chart} により持ち上げは当該ファイバー積であり、
+固有性も従う。定理\ref{thm:branch-jets} はその接空間を
+円板の線形化で与える。共通根がある点は射影の臨界点であり、
+それ以外では $d\sigma_{p,q}$ は複素線形同型だから局所符号は正である。
+正則値の上では、$G$ の各重根を分割する選択が一つでもあれば
+その値は臨界値になる。従って正則値では全ての局所次数が一であり、
+系\ref{cor:branch-weights} が結論を与える。
+\end{proof}
+
+共通根がないときは、垂直方向の正則な枠 $(-iu,iv)$ により
+円板上に自明な複素直線とその境界上の実直線が得られる。
+射影による束対の完全列で、この直線上の作用素は全射、核の実定数は
+$-1$ での位相評価と向きを保って同一視される。位相固定前の行列式線に、垂直核の正の生成元 $(-iu,iv)$ を先頭に、
+次に底の行列式線を置く。位相固定でこの実直線を先頭から除く規約の下で、
+正規化した行列式線の向きは底から引き戻される。
+ここでの次数は、この円境界と位相固定についてのものである。
+
+\subsection{境界の節での収束}
+
+二成分の境界節を明示的な座標で扱う。
+$\epsilon\downarrow0$ とし、同一の円板の二つの座標 $z,w$ を
+\[
+ x=\frac{1-z}{1+z},\qquad y=\frac{1+w}{1-w},\qquad xy=\epsilon
+\]
+で関係づける。これは右半平面を経由する正則な円板自己同型である。
+$z=1$ と $w=-1$ が極限の節である。
+$0<\epsilon<\delta^2$ に対し、首を
+$N_{\epsilon,\delta}=\{\epsilon/\delta\le |x|\le\delta\}$
+とする。閉円板内で考えるので首は連結な半環である。
+
+\begin{proposition}\label{prop:branch-neck}
+$g_\epsilon\in\mathcal A$ は境界で非零で、両座標でそれぞれ節を除く閉円板上で局所一様に
+$g_1,g_2$ に収束するとする。両極限は $\mathcal A$ に属し、境界で非零、
+$g_1(1)=g_2(-1)=c$ で、
+\[
+ \lim_{\delta\downarrow0}\limsup_{\epsilon\downarrow0}
+       \sup_{N_{\epsilon,\delta}}|g_\epsilon-c|=0
+\]
+と仮定する。第一成分の $z=-1$ で位相を固定した持ち上げについて、
+次が成り立つ。
+\begin{enumerate}
+\item 部分列を取り、両座標で節を除き局所一様に収束する。
+極限は節で値が一致する持ち上げの対となる。
+二成分上で零点の割り振りの極限を指定すると極限の対は一意である。
+\item 小さい $\delta$ とそれに応じた十分小さい $\epsilon$ について、
+$\mathcal E_N(h)=\int_N|dh|^2$ と書くと、定数 $C$ を一様に取って
+\[
+ \mathcal E_N(u_\epsilon)+\mathcal E_N(v_\epsilon)
+ \le C\big(\mathcal E_N(g_\epsilon)+\delta^2\big)
+\]
+となる。従って底の関数の首のエネルギーが消えれば、垂直成分にも
+首のエネルギーは残らない。
+\item 各成分の零点の分割を指定したとき、そこに近づく解の
+局所次数の総和は、二成分での局所次数の積に等しい。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+首に零点はない。極限の各零点の近くで偏角の原理を使うと、全零点は
+二成分の節から離れた固定コンパクト集合に分かれ、各群の個数も定まる。
+部分列で各群の $u,v$ への割り振りを固定する。
+$B_\xi(z)=(z-\xi)/(1-\bar\xi z)$ と置くと、
+\[
+ \frac{v_\epsilon}{u_\epsilon}=
+ \lambda_\epsilon
+ \prod_i B_{\alpha_{i,\epsilon}}(z)^{e_i}
+ \prod_j B_{\beta_{j,\epsilon}}(w)^{e'_j},
+ \quad |\lambda_\epsilon|=1 .
+\]
+各零点を重複込みで一度ずつ取り、$v$ に配れば指数 $+1$、
+$u$ に配れば $-1$ とした。二座標の Blaschke 因子を混用しても、
+因子を除いた比は零点も極もなく境界上で絶対値一なので上式が成り立つ。
+$z=-1$ での比は $|g_\epsilon(-1)|/g_\epsilon(-1)$ であり、
+この点では $w=-1$ でもある。従って $\lambda_\epsilon$ は収束する。
+
+境界の絶対値と最大値原理から $u_\epsilon,v_\epsilon$ は一様有界である。
+内部の収束部分列を取り、境界では
+$v_\epsilon^2=g_\epsilon(v_\epsilon/u_\epsilon)$ と
+$u_\epsilon=g_\epsilon/v_\epsilon$ により節を除いて収束が境界まで延びる。
+実際、境界各点の小近傍で右辺の平方根の枝は内部の一点で定まる。
+首では上の積の各因子は対応する節での値に一様に近く、
+比は二重極限で一つの非零定数 $\lambda$ に近づく。
+よって $v_\epsilon^2$ は $c\lambda$ に近づき、首の連結性から
+$v_\epsilon$ は首全体で同じ平方根に近づく。極限は節で一致し、
+各成分の解は命題\ref{prop:branch-chart} の式により境界まで
+$C^{\ell,\alpha}$ 級である。第一成分の位相を固定すると、
+第二成分の位相は節で決まる。
+
+さらに首上で各因子とその逆の微分は、第一群では $C|dx|$、
+第二群では $C|dy|$ で抑えられる。根が節から離れているためである。
+$v_\epsilon$ が零から離れるので、平方の式の微分から
+$|du_\epsilon|+|dv_\epsilon|\le C(|dg_\epsilon|+|dx|+|dy|)$
+を得る。二次元の Dirichlet 積分の等角不変性と、$x,y$ の両方で
+首の像が半径 $\delta$ の半円板に入ることから評価が従う。
+
+最後に各極限根を囲む互いに素な小円板で、$v$ に配る数を固定する。
+その中で零点がさらに分裂しても、系\ref{cor:branch-weights} によって
+指定した個数に対する局所次数の総和は変わらない。
+小円板ごとの選択は独立で、節での位相調整は一意だから積公式を得る。
+\end{proof}
+
+これらは正則な射影、円境界、一点の位相固定の下での結果である。
+特に最後の命題は与えられた底の退化に沿う主張であり、
+底の円板を作る貼り合わせ定理を含まない。余接ファイバー型の境界、
+Hamiltonian 摂動を持つ多角形、内端の余芯、継続の向きとの比較は別に必要である。

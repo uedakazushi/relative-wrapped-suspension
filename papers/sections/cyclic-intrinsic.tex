@@ -1,0 +1,208 @@
+% !TeX root = ../relative-wrapped-suspension.tex
+\subsection{零次の積と球面の一周積からの随伴次数の決定}
+\label{sub:ring-intrinsic}
+
+定理\ref{thm:ring-geometric-suspension}のうち、濾過と商の決定に
+必要な入力を切り分ける。零次の thimble 間の二項積から、随伴次数に
+残る変形は一つの係数まで決まる。その非消滅は、球面を零次で
+thimble の錐として同定し、充填後の球面の一周積を使えば分かる。
+以下では命題\ref{prop:ring-geometric-mixed}の混合圏全体の比較を使わない。
+
+$m\ge3$、$n\ge2$ とする。$B=\C[t]$、$(|t|,\ell(t))=(0,m)$ とし、
+添字は $\Z/m$ とし、$d_i=2\mathbf 1_{i=m-1}$ とする。頂点 $B_i$ を持つ曲率零、厳密単位的な二重次数付き $B$ 線形
+$A_\infty$ 圏 $\mathcal B$ を考える。射は斉次な自由基底を持ち、
+$t=0$ で極小とする。零次の二項積を次のように仮定する。
+経路順に、各 $i$ から $i+1$ への二射 $w_i,y_i$ があり、
+\[
+ \begin{gathered}
+ (|w_i|,\ell(w_i))=(1-d_i,1),\qquad
+ (|y_i|,\ell(y_i))=(2-n-d_i,1),\\
+ w_i w_{i+1}=0,\qquad y_i w_{i+1}=(-1)^n w_i y_{i+1}.
+ \end{gathered}
+\]
+添字を略記すると $y^b,w y^b$（$b\ge0$）が各始点で基底をなし、
+$y^0$ は単位である。この基底の斉次な持ち上げにも同じ記号を使う。
+これらは $B$ 上の基底となる。実際、自由基底の周回次数は剰余から非負で、
+生成は $t$ で割った余りを取り去る周回次数に関する帰納で従い、
+独立性は関係式から共通の $t$ の冪を除いて剰余を取れば従う。
+$w$ の有無を $\varepsilon=1,0$ と書けば、
+$b$ は式\eqref{eq:ring-b-length}に一致する。
+
+この仮定は命題\ref{prop:ring-outward}の零次模型で満たされる。
+実際、$G_i^0$ 上で $w_i$ は $c_i\mapsto a_{i+1},\
+a_i\mapsto0$、$y_i$ は命題\ref{prop:ring-whole-cone}の $N_{i+1}|_{t=0}$
+で表せる。経路順の積 $fg=(-1)^{|f||g|}g\circ f$ では、
+二通りの合成の比は $c_i$ 上の $(-1)^{\beta_{i+1}}=(-1)^n$ である。
+終域を $e_jR_n/(e_j X R_n)$ に射影すると、上の二種の経路は
+$a_i,c_i$ の一方を $Y^b$ の対応する成分に送る射に符号を除いて一致する。
+この射複体の微分は零なので、これで基底と関係式が分かる。
+
+\begin{proposition}\label{prop:ring-intrinsic-graded}
+上の仮定で $\mathcal F^l=\langle y^b,w y^b\mid b\ge l\rangle_B$
+は乗法的である。$\operatorname{gr}_{\mathcal F}\mathcal B$ には
+零次の二項積と $t\phi_m$ 以外の演算はない。ここで $\phi_m$ は
+bar 規約で一つの定数 $c\in\C$ を用いた等式
+\begin{equation}\label{eq:ring-intrinsic-scalar}
+ \phi_m(sw_i,\ldots,sw_{i+m-1})=c\,se_i
+\end{equation}
+により一意に決まる。$c\ne0$ なら商 $\mathcal B/\mathcal F^1$ は
+$\mathcal D_t$ と同型で、随伴次数全体は定理\ref{thm:ring-orbit}の
+$\mathcal O_n$ の $J_i^X$ 上の $b$ を保つ極小模型と同型である。
+\end{proposition}
+
+\begin{proof}
+$t^q$ の付く $r$ 項演算に対し、$p$ を入力の $\varepsilon$ の和、
+$\varepsilon'$ を出力の値、$\Delta b=b_{\mathrm{out}}-\sum b_{\mathrm{in}}$ とする。
+周回次数の保存より $\Delta b=p-\varepsilon'-mq$ である。
+通常の次数の変化が $2-r$ であることを式\eqref{eq:ring-b-length}に
+代入すると
+\begin{equation}\label{eq:ring-intrinsic-b}
+ \begin{aligned}
+ (n-1)(p-\varepsilon')&=r-2+((n-2)m+2)q,\\
+ (n-1)\Delta b&=r-2-(m-2)q .
+ \end{aligned}
+\end{equation}
+$q=0$ では零次の極小性から $r\ge2$ であり、等号 $\Delta b=0$ は
+$r=2$ に限る。$q>0$ のとき $p-\varepsilon'\le r$ から
+\[
+ (n-2)(r-mq)\ge2q-2 .
+\]
+$n\ge3$ では $r\ge mq$ なので $(n-1)\Delta b\ge2q-2$、
+等号 $\Delta b=0$ は $(r,q)=(m,1)$ に限る。
+$n=2$ では $q=1$、$\Delta b=r-m$ となり、$r<m$ を除く必要がある。
+どの $n$ でも $q=1,r=m$ のとき、また $n=2$ なら $q=1$ の全ての項で、
+$p=r,\ \varepsilon'=0$ である。
+
+bar 演算の $t^q$ 係数を $b_{r,q}$ とし、$\phi_r=b_{r,1}$ と置く。
+$n=2$ では $r=1,\ldots,m$ の順に考え、$s<r$ に対し
+$\phi_s=0$ と仮定する。$n\ge3$ では既に $\phi_s=0$（$s<m$）を
+得ているので $r=m$ について同じ議論をする。
+bar 余微分の二乗が零であるという条件のうち、入力数 $r+1$、$t$ の一次の式は
+\begin{equation}\label{eq:ring-intrinsic-cocycle}
+ [b_{2,0},\phi_r]=0
+\end{equation}
+である。実際、$b_{1,0}=0$、零入力も零であり、零次の三項以上の
+演算と組になる $\phi_s$ は $s<r$ である。
+
+この式から $\phi_r$ は全入力が $sw$ の場合の値で決まる。
+一意性を示すため、その値が零である解を取り、
+入力 $s(wy^{a_j})$ の指数和で帰納する。
+$a_j>0$ の一つを選び、その入力を
+$s(wy^{a_j-1}),sy$ の二つに分けて式\eqref{eq:ring-intrinsic-cocycle}に入れる。
+$sy$ を含む $\phi_r$ は消え、$w$ を含む二つの経路の積は零である。
+$j<r$ なら $sy$ とその左または右の入力との二項積を取る二項だけが残る。
+いずれも係数は符号を除き一である。実際、挿入の符号は先行する
+懸垂次数の和の偶奇で決まり、$b_{2,0}(sf,sg)=(-1)^{|f|}s(fg)$、
+$yw=(-1)^n wy$ である。従って求める値は符号を除き、$y$ を一つ
+次の入力へ移した値に等しい。$j=r$ では左との二項積のほかに
+$\phi_r$ の出力と最後の $sy$ の二項積だけが残り、後者は指数和が
+一つ小さい場合から零となる。右端まで移す操作を合わせて帰納が閉じる。
+この証明は $r=1$ の場合も含む。
+
+$n=2,\ r<m$ では純粋な $sw$ の列に対して $b_{\mathrm{out}}=r-m<0$
+なので $\phi_r=0$ である。これで上の入力数に関する帰納も閉じ、
+全次元で濾過の乗法性を得る。$r=m$ では純粋な列の出力は
+$\gamma_i se_i$ と書ける。長さ $m+1$ の純粋な列に
+式\eqref{eq:ring-intrinsic-cocycle}を施すと、内部の積は消える。
+$sw$ は偶次数であり、$b_{2,0}(se,sw)=sw$、
+$b_{2,0}(sw,se)=-sw$ なので、残る式は $(\gamma_i-\gamma_{i+1})sw_i=0$ である。
+従って式\eqref{eq:ring-intrinsic-scalar}を得る。
+
+$c\ne0$ なら全ての $w_i$ を共通の $\alpha$ 倍、
+$\alpha^m c=-1$ とし、$wy^b$ の基底も合わせて変える。
+これで零次の積を保ったまま第零段は $\mathcal D_t$ となる。
+$\mathcal O_n$ 側では $b$ ごとに分裂を選んで移送すれば、
+零次の積は上記と同じで、第零段の係数は
+定理\ref{thm:ring-orbit}により $-1$ に取れる。
+この模型では全演算が $\Delta b=0$ を満たすので、
+今示した一意性により随伴次数の演算と全て一致する。
+\end{proof}
+
+\begin{lemma}[零次の錐の持ち上げ]\label{lem:ring-intrinsic-cone}
+$\mathcal B$ が、同じ自由性、零次極小性、二重次数、厳密単位、
+曲率零の条件を満たす $B_i,L_i$ の混合圏の充満部分圏とする。
+零次で各 $L_i$ が二重次数付き捻り圏において
+\[
+ C_i=\operatorname{Cone}
+ \big(y_{i-1}:B_{i-1}[-\beta_i]\longrightarrow B_i\big),
+ \qquad \beta_i=2-n-d_{i-1}
+\]
+の零次と同型であるとする。ここで始域の枠の周回次数を $1$ 増す。
+このとき $C_i$ は $B$ 上で定義され、$L_i\simeq C_i$ が $B$ 上で成り立つ。
+\end{lemma}
+
+\begin{proof}
+$\ell(y_{i-1})=1<m$ であり、$B_j$ から $B_k$ への射の
+周回次数は非負なので、零次の極小性から $y_{i-1}$ は閉じている。
+これで錐を作れる。枠の周回次数の増分を始域で $a$、終域で $a'$ とすると、
+行列成分の周回次数は元の射のそれに $a'-a$ を加えたものである。
+従って錐の捻りは周回次数零である。
+
+零次で $L_i$ を $C_i$ に置き換えて射のコホモロジーを計算すると、
+$\Hom(B_i,L_j)$ の周回次数は非負であり、
+$\Hom(L_i,B_j),\Hom(L_i,L_j)$ では $-1$ 以上である。
+実際、錐の各枠の増分は $0,1$ に限る。
+混合圏の零次は極小なので、これらはそのまま零次の鎖群の下界である。
+斉次な自由基底を用いて $B$ 上に戻しても下界は変わらない。
+従って $C_i,L_i$ の間の全ての射複体も鎖群で周回次数 $-1$ 以上である。
+特に $\Hom(C_i,L_j)$ では $\Hom(B_k,L_j)$ の下界が零であることを使う。
+
+この範囲の射複体の周回次数零の部分は、$t$ を零にする写像により
+零次の対応する部分と同型になる。実際、核に入るには周回次数 $-m$ の
+鎖の $t$ 倍でなければならない。微分も合成もこの同型と可換である。
+従って零次の同型、逆射、両合成と単位の間のホモトピーを
+いずれも周回次数零で取れば、全ての等式がそのまま $B$ 上に持ち上がる。
+\end{proof}
+
+\begin{proposition}[係数の非消滅]\label{prop:ring-intrinsic-nonzero}
+補題\ref{lem:ring-intrinsic-cone}の仮定に加え、$t=1$ で
+$\mathcal D_1=\mathcal D_t|_{t=1}$ から混合圏の捻り圏へ、
+頂点 $j$ を $L_j$ と同型な対象へ送るコホモロジー的単位的な
+$A_\infty$ 関手が存在するとする。ここで関手は零入力項を持たない。
+このとき式\eqref{eq:ring-intrinsic-scalar}の $c$ は非零である。
+\end{proposition}
+
+\begin{proof}
+$c=0$ と仮定する。命題\ref{prop:ring-intrinsic-graded}より
+$\mathcal B/\mathcal F^1$ は単位と $w_j$ を持ち、非単位だけの
+積は全て零である。$t=1$ でこの商を経て $w_j$ を全て零にし、
+一つの頂点 $i$ のみに $\C$、他の頂点に零を対応させる厳密関手を取る。
+これを有限捻りに延長する。各 $y_j$ は $\mathcal F^1$ に入るので、
+$C_j$ の像は微分零で、その台とシフトは
+\[
+ V_j=
+ \begin{cases}
+ \C & j=i,\\
+ \C[1-\beta_{i+1}] & j=i+1,\\
+ 0 & \text{その他}
+ \end{cases}
+\]
+となる。補題\ref{lem:ring-intrinsic-cone}により thimble の捻り圏から
+混合圏の捻り圏への包含は準同値である。その準逆と仮定の関手を用いると、
+$\mathcal D_1$ から次数付きベクトル空間の圏へのコホモロジー的単位的な
+$A_\infty$ 関手 $F$ で、対象の像が $V_j$ であるものを得る。
+ここでは有限次元複体をそのコホモロジーで置き換えた。
+実際、微分零の複体の充満部分圏の包含は体上の分裂により準同値であり、
+その $A_\infty$ 準逆を合成すればよい。終域の演算は通常の二項積のみである。
+
+$\mathcal D_1$ の順矢 $u_i$ は次数 $1-d_i$ である。一方
+$\Hom(V_i,V_{i+1})$ は次数
+$\beta_{i+1}-1=1-n-d_i$ にしかないので $F^1(u_i)=0$ である。
+頂点 $i$ から一周する $m$ 本の順矢を関手の式に入力する。
+始域の演算を先に取る側では一周積の項だけが残り、
+bar 規約で $-s\mathrm{id}_{V_i}$ となる。実際、終域の微分は零であり、
+単位のコホモロジー類を保つからである。
+終域で演算を取る側では二分割のみが寄与し得る。
+中間頂点が $i+1$ でないとその像は零であり、$i+1$ であれば
+最初の因子が $F^1(u_i)=0$ である。従ってこの側は零となり、矛盾する。
+\end{proof}
+
+幾何的な混合圏には補題\ref{lem:ring-homogeneous-completion}を用いる。
+命題\ref{prop:ring-outward}の零次の同定で $L_i$ は単純加群 $S_i$ に当たり、
+$C_i|_{t=0}$ はその Koszul 分解である。実際、$X$ を除いた後の
+$Y_{i-1}$ による単射の余核が $S_i$ である。
+$t=1$ では命題\ref{prop:ring-telescope}により球面部分は充填後のものになり、
+定理\ref{thm:ring-all-n}の自明拡大への $\mathcal D_1$ の包含が
+命題\ref{prop:ring-intrinsic-nonzero}の関手を与える。
+従って幾何的な商と随伴次数は上の二つの入力から決まる。
+次項では、この随伴次数から元の thimble 圏も決まることを示す。

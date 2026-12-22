@@ -1,0 +1,428 @@
+% !TeX root = ../relative-wrapped-suspension.tex
+\section{原点の Koszul 因子化と一周する高次積}\label{sec:ring-koszul}
+三対象の間の高次積と、それらの間に完全三角が生じる仕組みを調べる。
+計算は任意の整数 $m\ge3$ について行う。係数環を $B=\mathbb C[t]$ とし、
+\[
+ A=B[x,y],\qquad
+ \operatorname{wt}(x,y,t)=(1,-m-1,0),\qquad P=t x^m
+\]
+と置く。$t$ が充填のパラメーターである。指標 $m$ の
+$\mathbb G_m$ 同変連接因子化の絶対導来圏を冪等完備化したものを
+$\mathcal M$ とする。内部シフトは $M(j)_l=M_{l+j}$、従って $(m)=[2]$。
+$t=\lambda$ とした圏を $\mathcal M_\lambda$ と書く。
+$\lambda=0$ でも微分の二乗が零の因子化の圏を用いる。
+
+\subsection{射と二つの次数}
+二つの外積生成元について、左外積を $\epsilon_x,\epsilon_y$、
+収縮を $\iota_x,\iota_y$ とする。
+\[
+ K=\big(A\otimes\textstyle\bigwedge(\epsilon_x,\epsilon_y),D\big),
+ \quad D=x\iota_x+y\iota_y+t x^{m-1}\epsilon_x,\qquad
+ K_i=K(-i),\quad K_{i+m}=K_i[-2].
+\]
+ここで外積生成元とその左乗算を同じ記号で表した。
+$D^2=P$ である。射複体では合成を右から左へ書き、
+$\partial f=Df-(-1)^{|f|}fD$ とする。以下の具体的な次数規約を使う。
+係数の次数を重みの $2/m$ 倍とし、
+\[
+ |\epsilon_x|=2/m-1,\qquad |\epsilon_y|=-3-2/m
+\]
+と置く。収縮は逆の次数を持ち、微分の次数は一である。
+$K_i$ の基底全体にはさらに $2i/m$ を加える。
+整数次数 $q$ の射は、こうして計算した次数が $q$ で偶奇も $q$ に一致する成分である。
+これは偶項の基底次数に $m/2$ を掛け、奇項では先に一を加えてから
+$m/2$ を掛けると元の整数重みに戻ることから分かる。
+特に $m$ が偶数のときも偶奇の条件を課す。
+
+周回数の計算のために第二の次数を
+\[
+ \ell(x,y,t)=(-1,1,m),\qquad
+ \ell(\epsilon_x,\epsilon_y)=(-1,1)
+\]
+とする。内部シフトでは $\ell$ を変えない。これで $\ell(D)=0$ となる。
+この次数は係数を残した圏と $t=0$ で用い、非零定数に特殊化した後は要求しない。
+
+\begin{proposition}\label{prop:ring-koszul-hom}
+$K_i$ の間の全次数の射のコホモロジーは、次の四種類の元を
+終域に従って振り分けた自由 $B$ 加群である。
+\[
+ \begin{array}{c|c|r|r}
+  \text{代表}&\text{終域（始域は $K_i$）}&\text{次数}&\ell\\ \hline
+  1&K_i&0&0\\
+  U=\iota_x-t x^{m-2}\epsilon_x&K_{i+1}&1&1\\
+  V=\iota_y&K_{i-1}&3&-1\\
+  VU&K_i&4&0
+ \end{array}
+\]
+終域は $K_{i+m}=K_i[-2]$ によって読み替える。
+積は $U^2=V^2=0,\ UV=-VU$ の外積であり、全ての特殊化と可換である。
+特に $K_0,\ldots,K_{m-1}$ を選ぶと、前進する矢 $u_i=[U]$ の次数は
+$1,\ldots,1,-1$、対応する逆向きの矢の次数は $3,\ldots,3,5$ である。
+\end{proposition}
+\begin{proof}
+アフィン空間上の有限自由因子化からの導来射は通常の射複体で計算できる。
+実際、自由加群からの射とトーラスの各重みの取り出しは完全であり、
+短完全列の全複体への射が非輪状になる。
+基底の指標と偶奇の条件を課す前の自己射複体において
+\[
+ \partial\epsilon_x=x,\quad \partial\epsilon_y=y,\quad
+ \partial U=\partial V=0,\qquad U^2=-t x^{m-2},\quad V^2=UV+VU=0.
+\]
+$\epsilon_x^a\epsilon_y^b V^c U^d$（$a,b,c,d=0,1$）は
+収縮と外積を用いた通常の基底の三角変換なので $A$ 上の基底をなす。
+従って複体は $V^cU^d$ ごとに $(x,y)$ の Koszul 複体である。
+そのコホモロジーでは $x=y=0$ となる。残る基底の次数を計算すれば表を得る。
+この計算は $B$ を任意の $\mathbb C$ 上の $B$ 代数に変えても成り立つ。
+\end{proof}
+
+\subsection{一周する Massey 積}
+添字を整数に持ち上げ、前進する全ての矢を次数一で書く。
+次数一の射の列に対する符号を次のように固定する。
+$A_{ji}:K_i\to K_j$ を次数一の定義系とし、
+\[
+ \partial A_{ji}=\sum_{i<k<j} A_{jk}A_{ki}
+\]
+を要求する。これは直和の微分を $D-A$ とする規約である。
+最後の区間では右辺のコホモロジー類を Massey 積とする。
+
+\begin{theorem}\label{thm:ring-koszul-cycle}
+$2\le r<m$ 本の連続する前進矢の Massey 積は零で、
+$m$ 本では不定性のない等式
+\[
+ \langle u_{i+m-1},\ldots,u_i\rangle
+ =-t\,\mathrm{id}_{K_i}\quad\text{in}\quad
+ H^2\operatorname{hom}(K_i,K_{i+m})
+ =H^0\operatorname{hom}(K_i,K_i)
+\]
+が成り立つ。特に $m=3$ では三重積が充填係数を一次で検出する。
+\end{theorem}
+\begin{proof}
+長さ $r=j-i$ だけに依存する定義系を取る。
+\[
+ A_{i+r,i}=A_r,\qquad
+ A_1=U,\qquad A_r=-t x^{m-1-r}\epsilon_x\quad(2\le r<m).
+\]
+いずれも次数一、$\ell=r$ である。長さ二では $\partial A_2=U^2$ であり、
+三以上では $\epsilon_x^2=0$ と $U\epsilon_x+\epsilon_xU=1$ から
+\[
+ \sum_{s=1}^{r-1} A_{r-s}A_s=-t x^{m-r}\qquad(3\le r\le m).
+\]
+これは $r<m$ で $\partial A_r$、$r=m$ で $-t$ である。
+
+定義系を変更しても最後の類が変わらないことを示す。
+命題\ref{prop:ring-koszul-hom}により
+$2\le r<m$ では $H^1\operatorname{hom}(K_i,K_{i+r})=0$。
+実際 $r=m-1$ で逆向きの矢があるがその次数は五である。
+直和上の $D-A$ で二つの定義系を比べる。短い区間の成分が一致していれば、
+次の長さの差は閉であり、長さ一では同じ類を表すので、いずれも境界となる。
+この長さだけに非零成分を持つ次数零の厳密下三角行列 $H$ を取り、
+$1+H$ で共役すれば短い成分を変えずに差を消せる。
+最後の区間までの長さを $l$ とすると、曲率から $P$ を引いた行列は
+長さ $l$ の成分しか持たず、共役で変わらない。
+共役により最後の位置に現れた次数一の成分を取り去ると、
+その曲率の差は境界になる。これで不定性が消える。
+\end{proof}
+
+\begin{remark}\label{rem:ring-koszul-mu}
+この計算は極小模型の $m$ 項積を与える。実際、上で使った Koszul 複体の分解には
+$B$ 線形で両次数を保つ射影・包含と、次数 $-1$、$\ell=0$ のホモトピーを取れる。
+例えば $\mathbb C[x,y]$ 上で、外積生成元も変数と同じ多重次数を持つとした
+各多重次数の Koszul 複体をベクトル空間として分裂してから $B$ を掛ける。
+単位を代表に含めて、厳密単位的な移送を取る。
+$\ell$ の保存により、入力 $a_1,\ldots,a_r$、出力 $a$ の係数に現れる
+$t^w$ は $mw=\sum_j\ell(a_j)-\ell(a)$ を満たす。
+
+符号も明記する。テンソルを経路順に書く bar 規約では
+$ab=(-1)^{|a||b|}b\circ a$ とし、$|sa|=|a|-1$ に対して
+\[
+ b_1(sa)=-s\partial a,\qquad b_2(sa,sb)=(-1)^{|a|}s(ab)
+\]
+を用いる。従って $z_i=-[VU]$ と取れば経路順に $u_i v_i=z_i$、
+$v_i u_i=-z_{i+1}$ となる。ただし $v_i:K_{i+1}\to K_i$ は $[V]$ とする。
+前進矢だけの長さ $2\le r<m$ の積の出力は
+$H^2\operatorname{hom}(K_i,K_{i+r})=0$ に入る。
+従って極小模型からの移送準同型の成分をこの列で $sA'_{i+r,i}$ と書けば、
+長さ $m$ 未満では準同型の式が上の定義系の等式となる。
+実際、$\partial$ の項は負号を持ち、二つの奇射を合成する項では
+二つの負号が相殺する。長さ $m$ では同じ式をコホモロジーで読むと
+$b_m(su_i,\ldots,su_{i+m-1})=-t\,s\mathrm{id}_{K_i}$ を得る。
+添字を戻すシフトは偶数なので符号を変えない。
+$t=0$ では $U,V$ が鎖の上で外積関係を満たすので、
+定数係数の四種の代表からなる部分 dg 圏の包含自体が擬同型である。
+\end{remark}
+
+\subsection{反復錐と充填後の完全三角}
+$1\le r\le m$ に対して
+\[
+ F_r(i)=\left(\bigoplus_{j=0}^{r-1} K_{i+j},D-A\right),\qquad
+ \mathcal V_i=F_m(i)
+\]
+と置く。直和の順序は添字の昇順とし、$A$ には上の定義系を用いる。
+最長の区間の長さは $r-1<m$ なので、これは曲率 $P$ の因子化である。
+以下、$\mathcal K(z;h)$ は微分が $\sum z_j\iota_j+\sum h_j\epsilon_j$
+である Koszul 因子化を表す。
+
+\begin{proposition}\label{prop:ring-koszul-cone}
+$F_r(i)$ は微分零の連接因子化 $A/(x^r,y)(-i)$ と同型である。特に
+\[
+ \mathcal V_i\simeq\mathcal K((x^m,y);(t,0))(-i).
+\]
+$t$ の乗法は $\mathcal V_i$ 上で零ホモトピックである。
+$t=0$ では $\mathcal V_i$ は原点に台を持つ長さ $m$ の層となる。
+$t$ を可逆にすると $K_i\simeq F_{m-1}(i+1)[1]$ となる。
+$m=3$ では、このとき
+\begin{equation}\label{eq:ring-koszul-triangle}
+ K_{i+1}\xrightarrow{\,u_{i+1}\,}K_{i+2}[1]
+ \xrightarrow{\,-t^{-1}u_{i+2}[1]\,}K_i
+ \xrightarrow{\,u_i\,}K_{i+1}[1]
+\end{equation}
+が完全三角になる。
+\end{proposition}
+\begin{proof}
+直和の次の項への移動を $N$ と書く。最後の項では $N=0$ とする。
+$D-A$ をまとめると
+\[
+ (x-N)\iota_x+y\iota_y+
+ t\left(\sum_{j=0}^{r-1}x^{m-1-j}N^j\right)\epsilon_x
+\]
+である。まず $y$ の Koszul 複体を剰余に置き換え、
+次に $\mathbb C[t,x]$ 上の単射 $x-N$ の余核を取る。
+どちらも因子化圏で同型を与える。前者では $y$ が各項で非零因子なので
+剰余への射の核は $y$ の像への同型の錐で可縮である。
+後者でも核では奇項から偶項への射が像への同型になるので、その逆が収縮を与える。
+第 $j$ 項の底の生成元を $x^j$ に送ると余核は主張の加群となる。
+スカラー $x^r$ と相手の $t x^{m-r}$ を使った Koszul 因子化でも同じ余核が得られる。
+$r=m$ のこの表示では $\partial\iota_{x^m}=t$ である。
+
+錐の微分を $\left(\begin{smallmatrix}d_B&f\\0&-d_A\end{smallmatrix}\right)$
+とする通常の規約では、下三角の拡大で接続射は非対角成分の負になる。
+従って最初の項への射影から完全三角
+\[
+ F_{r-1}(i+1)\longrightarrow F_r(i)\longrightarrow K_i
+ \xrightarrow{\,(A_1,\ldots,A_{r-1})^{\mathsf T}\,} F_{r-1}(i+1)[1]
+ \qquad (2\le r\le m)
+\]
+を得る。$t$ が可逆なら $F_m(i)=0$ なので最後の同型が従う。
+
+$m=3$ で $E=F_2(i)$ とし、$p:E\to K_i$ を射影とする。
+$F_3(i)$ の最後の項を部分対象に取った三角の接続射
+$B'=(A_2,U):E\to K_{i+2}[1]$ は $t$ が可逆なら同型である。
+ここで $U$ は各位置に応じた同じ作用素である。
+合成 $u_{i+2}[1]B'$ は $(UA_2,U^2)$ で代表され、
+$K_{i+3}[2]=K_i$ と同定すると
+\[
+ (UA_2,U^2)-\partial(0,A_2)
+ =(UA_2+A_2U,0)=-t\,p .
+\]
+実際 $E$ の非対角成分が $-U$ なので $\partial(0,A_2)=(-A_2U,U^2)$。
+$K_{i+1}\to E\to K_i$ の三角の中央を $B'$ で置き換えれば
+式\eqref{eq:ring-koszul-triangle}を得る。
+\end{proof}
+
+\subsection{全次数の自己射が有限な対象と可逆化の核}
+三角圏の部分圏 $\operatorname{thick}$ は直和因子について閉じるものとする。
+$\mathcal T=\operatorname{thick}(K_0,\ldots,K_{m-1})\subset\mathcal M$
+とし、各ファイバー内で特殊化した対象から生成する部分圏を $\mathcal T_\lambda$ とする。
+\begin{theorem}\label{thm:ring-koszul-support}
+$\mathcal T$ は $\bigoplus_{q\in\mathbb Z}\operatorname{Hom}(H,H[q])$ が
+$B$ 上有限生成となる対象 $H$ の充満部分圏である。
+同じ記述が $\mathcal T_\lambda$ について $\mathbb C$ 上の有限次元性で成り立つ。
+$\lambda=0$ では $m$ 類 $[K_i]$ は $K_0(\mathcal T_0)$ で一次独立である。
+$\lambda\ne0$ では連続する $m-1$ 対象で生成され、$m$ 類の間の関係は
+\[
+ \sum_{i=0}^{m-1}[K_i]=0
+\]
+の整数倍に限る。また、$t$ を可逆にする制限関手の $\mathcal T$ における核は
+$\operatorname{thick}(\mathcal V_0,\ldots,\mathcal V_{m-1})$ である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:ring-koszul-hom}による有限生成性は、二変数の各々について
+完全三角と直和因子で保たれる。逆に自己射の直和が有限生成なら
+$B$ が次数零にあることから非零な次数は有限個である。
+$x^m,y^m$ の乗法は次数 $2,-2(m+1)$ を持つので、十分大きい正整数 $a,b$ に対し
+$x^{ma},y^{mb}$ は $H$ 上で零射となる。
+最初の乗法の錐は $H$ の二つのシフトの和となる。
+第二の乗法は中心の自然変換なので、この分解の下で両成分上で零である。
+従って二つの乗法の反復錐はシフトを除き $H$ を直和因子に持つ。
+この反復錐は $\mathcal K((x^{ma},y^{mb});(0,0))$ とのテンソルで取れる。
+冪等完備化で加わった対象には、それを含む元の対象にテンソルを施して
+自然性により直和因子を取ればよい。
+
+元の連接因子化には有限階数の局所自由模型を選べる。
+ここでは重み付き多項式環なので、実際に各項に有限個の同次生成元を取り、
+一方の射が恒等で他方が $P$ の自由因子化の直和から全射を作る。
+二つの向きを使えば各項で全射になる。核について繰り返すと
+多項式環の有限大域次元により有限回後には両項が射影的になる。
+同変な分裂は重み零の部分を取って得られ、これらの短完全列を全複体にすればよい。
+従って反復錐は各項を $(x^{ma},y^{mb})$ で割った連接因子化と同型である。
+これは正則列の Koszul 分解に各項の射影性を使うか、
+命題\ref{prop:ring-koszul-cone}と同じ剰余への射を二度用いれば従う。
+$(x,y)$ 進フィルトレーションの各商では底環は $B$、曲率は零。
+微分の核とその商に分ければ微分零の有限生成次数付き $B$ 加群になる。
+各重みの自由分解と $(m)=[2]$ により、
+これらは $A/(x,y)(-i)=F_1(i)$ から生成される。
+以上は $B$ を各剰余体に変えても有効である。
+
+$t=0$ では、有限自己射部分の各対象の二周期コホモロジーは
+$\mathbb C$ 上有限次元である。実際、これは $K_i$ で成り立ち、
+完全三角と直和因子に閉じる。重みを $m$ を法として取った各成分で
+偶次元と奇次元の差を取れば、三角の長完全列から加法的不変量を得る。
+$K_i$ は重み $i$ の剰余体なので、$m$ 個の不変量の値は標準基底をなす。
+
+$t=\lambda\ne0$ では命題\ref{prop:ring-koszul-cone}より任意の一項を他の項から
+作ることができ、$[F_m(0)]=0$ が表示した関係を与える。
+これ以外に関係がないことは、$y$ の因子を外した
+$G_i=\mathcal K(x;\lambda x^{m-1})(-i)$ からの Euler 形式で分かる。
+実際、$K_j$ を剰余体の表示で計算すると $G_i$ からの射の微分は零で、
+始域の偶基底と奇基底からそれぞれ一つずつ候補がある。
+各々が現れる条件は $j=i,\ j=i+1$（$\bmod\, m$）なので
+\[
+ \chi(G_i,K_j)=\delta_{i,j}-\delta_{i+1,j}.
+\]
+この射の有限次元性は $\mathcal T_\lambda$ 全体に延びる。
+従って関係の全係数は一致する。
+
+最後に $\mathcal V_i$ は $\mathcal T$ に属し、$t$ を可逆にすると消える。
+逆に可逆化で $H$ が消えれば、ある $N$ について $t^N\mathrm{id}_H=0$。
+実際、有限射影模型の射複体とその重み成分のコホモロジーは局所化と可換であり、
+直和因子にもこの性質は引き継がれる。
+従って $H$ は $t^N$ の乗法の錐の直和因子である。
+八面体公理と $t$ の錐を取るテンソル関手により、
+$K_i$ 上の $t$ の錐を作れば十分である。これは
+\[
+ \mathcal K((x,y,t);(t x^{m-1},0,0))(-i)
+ \simeq\mathcal K((x,y,t);(0,0,x^m))(-i)
+\]
+である。実際 $1-x^{m-1}\epsilon_x\epsilon_t$ による共役
+$D\mapsto(1-x^{m-1}\epsilon_x\epsilon_t)D(1+x^{m-1}\epsilon_x\epsilon_t)$
+は左辺の外積係数を右辺のものに変える。
+右辺では $(t,x^m)$ の因子を反転すればシフトと内部シフトを除き
+$\mathcal V_i$ に $(x,0)$ の因子をテンソルしたものになる。
+これは $\mathcal V_j$ の間の $x$ の乗法の錐であり、主張が従う。
+\end{proof}
+
+\begin{proposition}\label{prop:ring-koszul-vanishing}
+全空間での $\mathcal V_0,\ldots,\mathcal V_{m-1}$ の射の dg 圏は
+$\mathbb C$ 線形に形式的である。射は次数付き代数
+\[
+ \mathbb C[x]/(x^m)\otimes\textstyle\bigwedge(\iota_y)
+\]
+の単項式を前と同じ内部シフトと偶奇の条件で振り分けたものである。
+特に各 $\mathcal V_i$ の全自己射は次数 $0,5$ にそれぞれ一次元である。
+\end{proposition}
+\begin{proof}
+命題\ref{prop:ring-koszul-cone}の最後の Koszul 表示を使う。
+$(x^m,t)$ の因子の自己射複体では左外積と収縮の微分はそれぞれ $x^m,t$。
+係数環 $\mathbb C[t,x]$ 上で二元の正則列の Koszul 複体となるので、
+部分 dg 代数 $\mathbb C[x]\otimes\bigwedge(\epsilon_{x^m})$ の包含と、
+そこから $\epsilon_{x^m}=0,\ x^m=0$ とする射はともに擬同型である。
+もう一方の因子では $\bigwedge(\iota_y)$ の包含が擬同型である。
+テンソルして各成分を取ると主張を得る。
+自己射では $1,x^{m-1}\iota_y$ だけが残り、
+後者の次数は $2(m-1)/m+3+2/m=5$ である。
+\end{proof}
+以上の計算は行列因子化の族に関するものである。
+特に $t=0$ で独立だった $m$ 類の和が、非零ファイバーで消える対象の
+特殊ファイバーで表される。これを幾何学的な充填関手の核と同定するには、
+相対圏とこの族との関手的な比較が必要である。
+
+\subsection{可逆化の核に支えられた球面捻り}
+ここでは $\mathcal T$ を $\C$ 線形な dg 増強付き三角圏として用いる。
+$\mathcal T$ 自体は $\C$ 上固有ではない。
+以下の球面性は、当該対象との射の両方向の有限性と、
+合成による完全な対を含む意味で用いる
+（\cite[定義2.9、命題2.10]{ST}）。
+\begin{theorem}\label{thm:ring-twist}
+$\mathcal V_i$ は $\mathcal T$ の $5$-球面対象である。
+その球面捻りを $T_i$ とすると
+\[
+ T_i K_i\simeq F_{m-1}(i+1)[1]\simeq T_{i+1}^{-1}K_i .
+\]
+従って $K_i$ をほかの $m-1$ 対象から作った反復錐に移す自己同値がある。
+$T_i$ の評価三角の自然射は $t$ の可逆化後に同型となる。
+さらに、$\Lambda=\sum_{j=0}^{m-1}\Z[K_j]\subset K_0(\mathcal T)$ は
+階数 $m$ の自由アーベル群であり、$\delta=\sum_j[K_j]$ と置くと
+\begin{equation}\label{eq:ring-twist-action}
+ [T_i K_j]=[K_j]-(\delta_{i,j}-\delta_{i-1,j})\delta .
+\end{equation}
+右辺の添字は $m$ を法として読む。
+この格子上での捻りの像は $\Z^{m-1}$ に同型である。
+\end{theorem}
+\begin{proof}
+まず $\mathcal V_i$ と各 $K_j$ の間の射を計算する。
+$i-1$ を整数として扱い、代表の変更に伴う偶シフトは最後に行う。
+非零な全ての組と、それぞれ一次元となる次数は次の通りである。
+\[
+\begin{array}{c|cc}
+ &\Hom^*(\mathcal V_i,K_j)&\Hom^*(K_j,\mathcal V_i)\\\hline
+ j=i&0&5\\
+ j=i-1&3&2
+\end{array}
+\]
+実際、$x$ の因子だけを先に取り、
+$\mathcal K(x^m;t)$ から $\mathcal K(x;tx^{m-1})$ への射とその逆向きの射を
+偶、奇の枠の順で
+\[
+ p=(1,x^{m-1}),\qquad j_*=(x^{m-1},1)
+\]
+と置く。内部シフトの選択前に多重次数を許して書いている。
+順方向は終域を $\C[t,x]/(x)$ に替えると $t$ を微分とする
+二項複体であり、偶のコホモロジー $\C$ を $p$ が生成する。
+逆方向は終域を $D_0=\C[t,x]/(x^m)$ に替えると、符号を除き
+偶から奇が $x$、奇から偶が $tx^{m-1}$ の乗法となる。
+偶のコホモロジーは $x^{m-1}D_0/tx^{m-1}D_0$、奇は零で、
+$j_*$ が生成元に移る。これらの剰余への置換は
+命題\ref{prop:ring-koszul-cone}の証明と同じ可縮核による。
+両方向とも $y$ の因子では恒等射と $\iota_y$ をテンソルする。
+内部次数と偶奇を合わせれば、表の第一行は $p,j_*\iota_y$、
+第二行は $p\iota_y,j_*$ から得られる。
+どちらの行でも戻ってくる合成は
+$x^{m-1}\iota_y\in\Hom^5(\mathcal V_i,\mathcal V_i)$ であり、
+命題\ref{prop:ring-koszul-vanishing}で見た生成元である。
+
+従って $\Hom^5(\mathcal V_i,\mathcal V_i)\to\C$ をこの元で規格化すると、
+両方向の有限性と完全な対が全ての $K_j$ について成り立つ。
+合成の自然性と長完全列、直和因子により $\mathcal T$ 全体に延びる。
+これで球面性が従う。ここで用いる捻りは
+\[
+ T_i(H)=\operatorname{Cone}
+ \big(\mathbf R\Hom(\mathcal V_i,H)\otimes_{\C}\mathcal V_i\longrightarrow H\big)
+\]
+である。自己同値の議論がこの圏で使える理由を補う。
+$E=\mathcal V_i$ とし、逆候補を
+$H\mapsto\operatorname{Cone}(H\to\mathbf R\Hom(H,E)^\vee\otimes E)[-1]$
+と置く。両式の射複体は体上 perfect なので有限な複体によるテンソルで足りる。
+錐は dg 加群で取り、値は元の分裂閉部分圏に入る。
+$B_H=\mathbf R\Hom(E,H)$ とすると、評価三角に
+$\mathbf R\Hom(E,-)$ を施した最初の射は
+$B_H\oplus B_H[-5]\to B_H$ で、第一成分は恒等である。
+従って $\mathbf R\Hom(E,T_i H)\simeq B_H[-4]$ となり、
+この同型は連結射に続いて最高次のトレースを取る写像である。
+完全な対で双対化すると
+$\mathbf R\Hom(T_i H,E)^\vee\simeq B_H[1]$ となり、
+逆候補の余評価はこの同一視の下で連結射
+$T_i H\to B_H[1]\otimes E$ そのものである。
+従って合成は恒等に自然同型である。
+反対圏で評価と余評価を交換すれば逆順も従う。
+この議論は \cite[命題2.10]{ST} の評価三角の議論であり、
+$H$ 同士の射の全次数にわたる有限性を必要としない。
+
+長さ $m$ の層の両端を取ると
+\[
+ 0\to F_{m-1}(i+1)\to\mathcal V_i\to K_i\to0,\qquad
+ 0\to K_{i+m}\to\mathcal V_{i+1}\to F_{m-1}(i+1)\to0
+\]
+を得る。ここでは命題\ref{prop:ring-koszul-cone}の微分零の表示を用いた。
+最初の全射は $p$、次の単射は $j_*$ であり、上の計算で各々評価と余評価を与える。
+$K_{i+m}=K_i[-2]$ を使えば主張した二つの錐が得られる。
+また $t$ を可逆にすると評価三角の第一項は零になる。
+
+$\Lambda$ の独立性は $t=0$ への導来制限と
+定理\ref{thm:ring-koszul-support}から従う。
+反復錐の表示より $[\mathcal V_i]=\delta$ であり、表から
+式\eqref{eq:ring-twist-action}を得る。
+各差分汎関数は $\delta$ を消すので、作用の積は汎関数の和に対応する。
+これらは全ての整数係数の和が零になる部分格子を張り、
+関係は一周の和が零となるものだけである。これで像が決まる。
+自己同値群の中で捻りが可換という主張はしていない。
+\end{proof}

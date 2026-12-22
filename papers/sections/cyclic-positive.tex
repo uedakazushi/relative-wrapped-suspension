@@ -1,0 +1,207 @@
+% !TeX root = ../relative-wrapped-suspension.tex
+\subsection{正の濾過次数の消去}\label{sub:ring-positive}
+
+命題\ref{prop:ring-intrinsic-graded}で $c\ne0$ の場合には、
+随伴次数から元の圏も決まる。ここで必要なのは一周積が
+Hochschild コホモロジーに誘導する写像である。
+
+\begin{theorem}\label{thm:ring-positive}
+命題\ref{prop:ring-intrinsic-graded}の仮定のもとで $c\ne0$ とする。
+$\mathcal B$ から $\operatorname{gr}_{\mathcal F}\mathcal B$ への、
+ラベルと二重次数を保つ厳密単位的な $B$ 線形 $A_\infty$ 同型が存在する。
+斉次基底で射加群を同一視すれば一次成分は恒等であり、
+高次成分は濾過次数を真に上げる。逆も同じ性質を持つ。
+\end{theorem}
+
+\begin{proof}
+\emph{次数の規約。}
+零次の二項積だけを備えた $\C$ 上の圏を $A$ とし、対応する
+bar 演算を $\mu=b_{2,0}$ とする。随伴次数の余微分を
+$b_*=\mu+t\phi$ と書く。ここで $\phi=\phi_m$ は
+式\eqref{eq:ring-intrinsic-scalar}の演算である。
+$[\mu,\phi]=0$ であり、$\phi$ は $w$ を含む経路だけを入力に取るときに限り
+非零となり得る。以下の括弧は懸垂したテンソル余代数上の余導分の交換子である。
+
+$D>0$ と $q\ge0$ を固定し、$A$ の正規化 Hochschild 余鎖のうち、
+$\Delta b=D$、周回次数の変化が $-mq$ の部分を取る。
+余鎖には $t^q$ を含めず、始点と終点を保つものだけを用いる。
+懸垂した射上の次数を $h$、入力数を $r$ とすると
+\begin{equation}\label{eq:ring-positive-arity}
+ r=1+h+(n-1)D+(m-2)q .
+\end{equation}
+実際、通常の次数の変化は $h+1-r$ であり、
+式\eqref{eq:ring-b-length}を使えばよい。
+微分 $\partial=[\mu,-]$ は $D,q$ を保存し $h$ を一つ上げる。
+次数 $h$ のコホモロジーを $H^h_{D,q}$ とする。
+
+\emph{二項積の Koszul 分解。}
+$U=sw,\ V=sy$ とし、経路順に頂点の添字を補う。
+$U$ は偶、$V$ の偶奇は $n-1$ であり、
+\[
+ \mu(U,U)=0,\qquad \mu(U,V)=-s(wy),\qquad
+ \mu(V,U)=s(wy).
+\]
+頂点冪等元のなす環 $E=\bigoplus_i\C e_i$ 上でテンソルを取り、
+正規化した両側 bar 分解の中央の長さ $r$ の部分を
+次のテンソルの張る空間 $K_r$ に制限する。
+\[
+ K_{r,0}:\ U^r,\qquad
+ K_{r,1}:\ \sum_{j=0}^{r-1} U^j V U^{r-1-j}.
+\]
+各始点で一つずつ取り、$r=0$ では空列だけを取る。
+中央の隣接二項の積は上式により相殺し、両端の積は
+$A\otimes_E K_{r-1}\otimes_E A$ に入る。
+
+この部分複体が対角双加群を分解することを確かめる。
+全経路長を固定し、左端の $A$ 因子の長さによる有限減少濾過を取る。
+随伴次数の微分は右端の積だけである。
+$K_r\otimes_E A$ に含まれる $w,y$ の総数をそれぞれ $W,Y$ とする。
+$W>0$ なら、中央の $V$ の個数 $d=0,1$ でさらに濾過する
+（$d$ が指定値以下の部分を取る）。
+固定した $d\le Y$ で残る二項は、右端の経路が
+$y^{Y-d}$ と $wy^{Y-d}$ のもので、中央の $U$ の個数は順に
+$W,W-1$ である。右端への $U$ の移動はこの二項を同型に移す。
+実際、末尾が $U$ である項を集めると、残ったテンソルは
+一つ短い同じ種類の和であり、符号は共通である。
+$W=0,\ Y>0$ なら $V$ の移動が同様に同型である。
+従って $W=Y=0$ の場合だけが残り、増大写像は左端の $A$ を
+対角双加群に同定する。これで完全性を得る。
+両分解は射影双加群からなり、経路長、$y$ の個数、通常の次数を保つ。
+これらの次数付きで射影分解の比較を適用できるので、余鎖を
+$K_r$ へ制限して $H^h_{D,q}$ を計算できる。
+
+\emph{頂点の係数。}
+$K_{r,d}$ における出力を $a_i\,s(w^\varepsilon y^{D+d})$ と書く。
+ここで $i$ は始点、$d,\varepsilon\in\{0,1\}$ である。
+周回次数と式\eqref{eq:ring-positive-arity}から
+\begin{equation}\label{eq:ring-positive-square}
+ r=D+mq+d+\varepsilon,\qquad
+ h=d+\varepsilon-1-(n-2)D+2q .
+\end{equation}
+長さの差 $mq$ は頂点の条件を満たす。$D>0$ なので
+四組のいずれにも必要な数の入力がある。
+$(Ta)_i=a_{i+1}$ と書くと、四組の間の微分は
+\[
+ \begin{array}{rcl}
+ (d,0)\longrightarrow(d,1)&\colon& 1-T,\\
+ (0,\varepsilon)\longrightarrow(1,\varepsilon)&\colon&
+ (-1)^{\varepsilon+nD}\bigl(1-(-1)^{nD}T\bigr).
+ \end{array}
+\]
+実際、余鎖を $f$ とすると、内部の積は $K$ 上で消えるため
+$\mu(f,\mathrm{id})+\mu(\mathrm{id},f)$ の二項だけを考えればよい。
+外に残る入力が $U$ なら
+$\mu(sy^{D+d},U)=s(wy^{D+d})$、逆順はその負である。
+外に残る入力が $V$ なら末尾の項の符号は $(-1)^{\varepsilon+nD}$、
+先頭の項は $f$ の挿入符号を含め $(-1)^{h(n-1)+n+n\varepsilon}$ である。
+式\eqref{eq:ring-positive-square}で $d=0$ とすれば上式を得る。
+
+$T^m=1$ なので固有空間に分ける。固有値が $1$ 以外なら
+$\varepsilon$ 方向が同型で、固有値が $1$ でも $nD$ が奇なら
+$d$ 方向が同型である。従ってコホモロジーが残るのは $nD$ が偶で
+頂点の係数が一定のときに限り、そのとき各組に一次元ずつ残る。
+特に $h=1$ の候補は、$a=(n-2)D/2\in\Z_{\ge0}$ と置くと
+\begin{equation}\label{eq:ring-positive-two}
+ (q,d,\varepsilon)=(a+1,0,0),\qquad (a,1,1)
+\end{equation}
+だけである。
+
+\emph{一周積の作用。}
+$[\phi,-]$ は $H^h_{D,q}\to H^{h+1}_{D,q+1}$ を誘導する。
+$nD$ が偶のとき、式\eqref{eq:ring-positive-two}の第一の類は
+この写像の像にあり、第二の類の像は非零であることを示す。
+
+$p=D+ma+1$ とする。$(q,d,\varepsilon)=(a,0,1)$ に対応する
+$H^0_{D,a}$ の正規化閉余鎖 $f$ を、各始点で
+$f(U^p)=s(wy^D)$ となるように取る。上の分解の比較により
+このような代表を選べる。実際、$K$ 上でこの一定の係数だけを持つ
+閉余鎖と制限がコホモローグな代表を取り、その差の原始元を
+同じ次数の正規化余鎖に延長して境界を引けばよい。
+延長は各始点と終点で、斉次な基底を補えばできる。
+まず任意の $k\ge1$ に対し
+\begin{equation}\label{eq:ring-positive-insert}
+ \phi(U^j,s(wy^k),U^{m-1-j})=c\,s(y^k)
+ \qquad (0\le j<m)
+\end{equation}
+となる。$[\mu,\phi]=0$ に $m$ 個の $U$ と一つの $sy^k$ を入れる。
+末尾に $sy^k$ を置くと $\mu(c\,se,sy^k)=c\,s(y^k)$ と
+$\mu(U,sy^k)=-s(wy^k)$ を挿入した項が釣り合う。
+内部に置くと $\mu(sy^k,U)=s(wy^k)$ により隣り合う位置で値が等しい。
+ここで $y^k w=(-1)^{nk}wy^k$ の符号は $\mu$ の符号と相殺する。
+従って
+\[
+ [\phi,f](U^{p+m-1})=m c\,s(y^D).
+\]
+実際、$f$ への $\phi$ の挿入は単位を作るので消え、逆の挿入は
+先行する $U$ が偶なので全て同符号となる。これが第一の主張である。
+
+次に $P(s(w^\varepsilon y^k))=k\,s(w^\varepsilon y^k)$ と置くと
+$[\mu,P]=0$ である。$p+1$ 入力の余鎖
+\[
+ g(x_1,\ldots,x_{p+1})
+ =\mu\bigl(f(x_1,\ldots,x_p),P(x_{p+1})\bigr)
+\]
+は正規化され、$[\mu,g]=0$ となる。
+実際、内部の挿入を $f$ と $P$ へのものに分け、
+$[\mu,f]=[\mu,P]=0$ を用いると、残る項は
+$(f,P,\mathrm{id})$、$(\mathrm{id},f,P)$、$(f,\mathrm{id},P)$
+の各列に対する $\mu\circ\mu=0$ の二項ずつである。
+$K_{p+1,1}$ の和で最後が $V$ の項だけが残り、
+その値は $-s(wy^{D+1})$ である。従って $g$ は第二の類を生成する。
+$[\phi,g]$ を $K_{p+m,1}$ の和で評価すると、$g$ への $\phi$ の
+挿入は $V$ を含めば零、含まなければ単位を作って零である。
+逆に $\phi$ へ $g$ を挿入する場合、各挿入位置で $g$ の入力が
+$U^p,V$ となる一項だけが残る。その前には $U$ しかなく、
+式\eqref{eq:ring-positive-insert}により値の総和は
+$-m c\,s(y^{D+1})$ となる。これは頂点ごとに一定で非零だから、
+コホモロジー類も非零である。これで第二の主張を得る。
+
+\emph{同型の構成。}
+$D=1,2,\ldots$ の順に正の濾過次数の項を消す。
+$\Delta b<D$ で既に $b_*$ と一致したとし、$\Delta b=D$ での差を
+$\sum_{q\ge0}t^q\delta_q$ と書く。$\delta_{-1}=0$ と置くと、
+余微分の二乗が零であることから
+\[
+ [\mu,\delta_q]+[\phi,\delta_{q-1}]=0
+\]
+を得る。差を二つ含む項は濾過次数が $2D>D$ である。
+$q=0,1,\ldots$ の順に進め、$\delta_j=0$（$j<q$）とする。
+$\delta_q$ は $\partial$ 閉であり、次の式によってその類は
+$[\phi,-]$ の核に入る。従って式\eqref{eq:ring-positive-two}の
+第二の類は現れない。これは $n=2,\ q=0$ の場合も含む。
+
+第一の類が現れる場合には $q=a+1\ge1$ である。
+$\delta_q$ の類を $\lambda[\phi,f]$ の類と書き、
+余微分を $\exp(\lambda t^{q-1}f)$ で左から共役する。
+$\partial f=0$ なので $\Delta b=D$ において変わるのは
+$\delta_q$ から $\lambda[\phi,f]$ を引くことだけである。
+こうして全ての場合に $\delta_q=\partial H$ と書ける。
+$H$ は同じ $D,q$ を持つ次数零の正規化余鎖である。
+$\exp(t^q H)$ による同様の共役で $\delta_q$ を消せる。
+$\Delta b=D$ の他の変化は $q+1$ の係数だけであり、
+これより小さい濾過次数は変化しない。
+
+最後に、使った余導分は式\eqref{eq:ring-positive-arity}で $h=0$ とした
+入力数を持ち、$D>0$ なので全て二入力以上である。
+従ってその指数は各入力列で有限和となる。
+また $n\ge2,\ m\ge3$ なので、入力数の上限を固定すれば
+寄与する $(D,q)$ は有限個しかない。各 $D$ での合成も、
+その後の $D$ に関する合成も、逆の合成も各入力数で安定する。
+頂点を保つ正規化余鎖だけを用いたので、得られた同型は
+ラベルと厳密単位を保つ。全ての補正が $\Delta b>0$ であり、
+$t$ の負冪も無限級数も要らない。
+\end{proof}
+
+\begin{corollary}\label{cor:ring-positive-geometric}
+幾何的な thimble の多項式模型は、零次の二項積、
+球面の零次の錐表示および充填後の球面への
+$\mathcal D_1$ のラベル付き関手から、二重次数付き同型を除いて決まる。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:ring-intrinsic-cone}と命題\ref{prop:ring-intrinsic-nonzero}から
+$c\ne0$ を得る。定理\ref{thm:ring-positive}を適用し、
+命題\ref{prop:ring-intrinsic-graded}で随伴次数を同定する。
+球面も補題\ref{lem:ring-intrinsic-cone}の錐で表せるので、
+この比較は捻り圏で球面のラベルも保つ。実際、一次成分が恒等であるから
+錐の構造射 $y_{i-1}$ は保たれ、二つの構造射を続けて挿入する項はない。
+\end{proof}
