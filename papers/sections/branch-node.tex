@@ -1,0 +1,130 @@
+% !TeX root = ../relative-wrapped-suspension.tex
+\section{節点の変形と随伴の次数二の作用}\label{sec:branch-node}
+
+\subsection{トーラスと特異値の位置}
+$Y=\C^*$、$f(t)=1+t$ なら $U$ は三点を除いた射影直線で、
+$X\simeq\C^2\setminus\{uv=1\}$ である。底の代数模型 $xy=h$ に
+$(a,b)=(q,1)$ を代入すると
+\[
+ xy=q+s,\qquad s\ne0,\qquad (xy-q)z=1,\quad z=s^{-1}
+\]
+を得る。$q=0$ の全体は二次元トーラスである。一方、固定した $q\ne0$
+では $s=-q$ に節点 $xy=0$ がある。$s$ は単元なので $(q,q+s)=(1)$
+であり、$q$ 進完備化ではこの特異値の軌跡が消える。
+節点を見るには、$q$ を非零に固定して $s+q$ で完備化するか、
+以下のように特異値を固定して二つの重みを一緒に動かす。
+
+\subsection{特異値を固定した族}
+$\lambda\in\C^*$ を固定し $a=-b\lambda$ とする。この項では
+$z=s-\lambda$ と書き直す。
+\[
+ A=\C[b,z,(z+\lambda)^{-1},x,y]/(xy-bz),\qquad
+ R=A/(z),\qquad M=R/(x),\qquad F=i_*M=A/(x,z)
+\]
+と置く。$i:\Spec R\hookrightarrow\Spec A$ は Cartier 因子である。
+$A$ は $\C[b,z,(z+\lambda)^{-1}]$ 上で $1,x^j,y^j$（$j\ge1$）を
+基底とする自由加群である。実際、$xy$ を先頭項とするモニックな関係式で
+割ればよい。$b=c$ への特殊化を添字 $c$ で表す。
+Lekili--Segal \cite[注意1.29、1.30、例2.5]{LS} の随伴の三角を
+この族で調べる。ここで扱うのは可換環上の計算で、深谷圏との同定を仮定しない。
+
+\begin{proposition}\label{prop:node-class}
+$M$ の $R$ 自由分解に $x,y$ をこの順に交互に使い、二段目の
+$1\mapsto1$ で表される元を $\eta\in\Ext_R^2(M,M)=\C[b]$ とする。
+以下の法方向の標識の下で、標準切断の三角は
+\[
+ M[1]\longrightarrow Li^*i_*M\longrightarrow M
+       \xrightarrow{\,b\eta\,} M[2]
+\]
+である。これは全ての $b=c$ への特殊化と両立する。
+\end{proposition}
+\begin{proof}
+$F$ の $A$ 自由分解の微分を
+\[
+ d_1=(x\ \ z),\qquad
+ d_2=\begin{pmatrix}y&-z\\-b&x\end{pmatrix},\qquad
+ d_3=\begin{pmatrix}x&z\\b&y\end{pmatrix},\qquad d_{j+2}=d_j\quad(j\ge2)
+\]
+と取る。関係式で割る前の環で $xr+zt=(xy-bz)l$ なら、
+$(r,t)-l(y,-b)$ は $(-z,x)$ の倍数である。
+高い項では両順の行列積が $(xy-bz)I_2$ である。例えば
+$d_2 v=(xy-bz)w$ なら左から $d_3$ を掛けて $v=d_3w$ を得る。
+同じ証明は $b=c$ でも通用する。
+
+この分解を $R$ に制限する。$z$ は非零因子で $zF=0$ だから
+コホモロジーは次数 $0,-1$ だけである。制限した第一項の基底を
+$e_x,e_z$ とし、$H^{-1}$ の標識を $[e_z]\mapsto1\in M$ と定める。
+実際、第一微分の核は $ye_x,e_z$ で生成され、像による関係は
+$ye_x=b e_z,\ xe_z=0$ である。従って切断の二重拡大は
+\[
+ 0\to M\xrightarrow{1\mapsto[e_z]}
+     R^2/\im\bar d_2\xrightarrow{\bar d_1}R\to M\to0
+\]
+である。$M$ の交互分解から最初の $x$ を $e_x$ に持ち上げると、
+次の $y$ で $ye_x=b e_z$ を得る。これが Yoneda 類の係数である。
+交互分解に $\Hom_R(-,M)$ を施すと正の偶数次は $M/yM=\C[b]$、
+奇数次は零となる。全ての表示が特殊化できるので結論を得る。
+\end{proof}
+
+$z$ の Koszul 分解に $F$ をテンソルすると零微分の二項複体が現れるが、
+その計算から直ちに分かる分裂は $A$ 加群としてのものである。
+$R$ 加群としての分裂には上記の二重拡大が障害となる。
+
+\begin{corollary}\label{cor:node-nil}
+$D^b\operatorname{Coh}(R_c)$ の対象 $N$ に対し
+$N[1]\to Li_c^*i_{c*}N\to N\xrightarrow{\theta_N} N[2]$ の最後の射を取る。
+$\theta$ が対象ごとに冪零となる充満部分圏は
+\[
+ \begin{cases}
+ \operatorname{Perf}(R_c)& c\ne0,\\
+ D^b\operatorname{Coh}(R_c)&c=0
+ \end{cases}
+\]
+である。一方で $\operatorname{Perf}(A_c)$ の $s=\lambda$ での
+導来係数変更は常に $\operatorname{Perf}(R_c)$ である。
+\end{corollary}
+\begin{proof}
+一般の $N$ については、$R_c\otimes^{\mathbf L}_{A_c}R_c$ の
+$R_c$ 両側加群としての切断の三角に $N$ を導来テンソルする。
+次数 $0,-1$ のコホモロジーはいずれも対角両側加群である。
+$c\ne0$ では $A_c$ は正則環なので中央項は完全である。
+従って特異圏で $\theta_N$ は同型であり、その冪が零なら $N$ は完全となる。
+逆は有界な射影分解から従う。$c=0$ では $A_0$ は $R_0$ に
+$z$ を添加して局所化した環であり、$R_0$ 線形に $z$ の Koszul 分解が使える。
+従って三角は分裂する。最後の係数変更は $A_c$ の
+$\C[s^{\pm1}]$ 上の平坦性と自由加群による生成から従う。
+$M_c$ は正の偶数次の自己拡大が消えず完全でないので、この差は実際に生じる。
+\end{proof}
+
+\subsection{押し出しの自己拡大と特殊化}
+\begin{proposition}\label{prop:node-change}
+$F=\C[b,y]$ と同一視すると
+\[
+ \Ext_A^j(F,F)\simeq
+ \begin{cases}
+ F&j=0,\\
+ F\cdot(b,y)^{\mathsf t}\subset F^2&j=1,\\
+ F/(b,y)&j\ge2\text{ 偶数},\\
+ 0&j\ge3\text{ 奇数}.
+ \end{cases}
+\]
+特に次数一の通常の基底変更写像
+$\Ext_A^1(F,F)\otimes_{\C[b]}\C_0\to\Ext_{A_0}^1(F_0,F_0)$
+は $\C[y]$ の間の $y$ 倍で、余核は一次元である。
+\end{proposition}
+\begin{proof}
+上の分解に $\Hom_A(-,F)$ を施すと最初の微分は零、以後は
+\[
+ (r,t)\longmapsto(yr-bt,0),\qquad (r,t)\longmapsto(bt,yt)
+\]
+の交互反復となる。$b,y$ が正則列であることから表示を得る。
+$b=0$ を先に置くと次数一の核は $(0,1)^{\mathsf t}$ で生成され、
+元の生成元はその $y$ 倍に移る。各項が $\C[b]$ 平坦なので、
+$b$ 倍の短完全列からこの余核は $\Ext_A^2(F,F)$ の $b$ で消える部分と分かる。
+\end{proof}
+
+この例で係数変更の順序を試すには、節点の圏だけでなく
+$\theta$ と押し出した対象の射を同時に見る必要がある。
+系\ref{cor:node-nil}の $c=0$ は、非零重みでの冪零部分の記述を
+そのまま原点まで延ばすと破綻する例である。これは原点での
+曲率付きデータそのものの特殊化とは異なる操作である。

@@ -1,16 +1,25 @@
 # 相対 wrapped 深谷圏の懸垂
 
-2026年12月23日 / v0.8 / 研究草稿
+2026年12月23日 / v0.9 / 研究草稿
 
 [研究方針](00_research_plan.md) から再開する。正本はこの公開リポジトリの main。[研究ノート](01_research_notes.md) に全余芯への延長と Lekili–Segal の特異値、Arai の半球面的捻りとの比較を置く。
 
-- [主稿](papers/relative-wrapped-suspension.tex) は標準対の一因子の充填と懸垂を扱う。第10–11節に幾何的構成と代数的比較の証明案がある。共終性、継続、混合圏の同定等の独立検証を残す。
-- [円錐曲線束の二枝と正則円板](papers/conic-lifts.tex) は局所的な正則円板の持ち上げを扱う。円境界と位相固定を用い、全 wrapped 圏での代入公式や同変圏の同値は予想に留める。
+[主稿](papers/relative-wrapped-suspension.tex) を三部構成とし、因子を埋め戻すときにどの対象を残すかを共通の問題とした。
+
+- 第 I 部（第1節）は一般の対について、共通 brane の特殊化と、曲率付きデータを先に特殊化する操作を区別する。
+- 第 II 部（第2–11節）は標準対の一因子の充填と懸垂を扱う。第10–11節に幾何的構成と代数的比較の証明案がある。共終性、継続、混合圏の同定等の独立検証を残す。
+- 第 III 部（第12–17節）は円錐曲線束の二枝と同変圏の特異値を扱う。[予想12.1](papers/sections/two-branch-problem.tex) は全 wrapped 圏に関するもの。局所計数と節点の代数模型を検証し、第 II 部ではこの予想を用いない。
 - [toric4-mirror](https://github.com/uedakazushi/toric4-mirror) は三因子への応用と個別の HMS を扱う。ここでの主定理には使用しない。
 
 ## 二枝と特異値
 
-[二枝の論文](papers/conic-lifts.tex) v0.1 の定理2.3で、持ち上げの正則性を底の正則性と共通零点でのジェットへの全射性で判定する。命題2.5は底の退化を仮定した境界節の極限。定理3.1は有限局所自由な分解代数のトレースで重複度を計算する。混合項の局所次数は二重零点でも二になる。全圏の比較は [二枝の交点変数](01_research_notes.md#二枝の交点変数) を参照する。
+$uv=f$ の二枝の交点変数を $a,b$ とし、$v$ の周回を $s$ とすると、底で交点数 $m$ の固定された解から得る重みは $(a+bs)^m$。入力のない場合も含め、帯の弦の巻き $j$ は $s^{-j}$ と表す。
+
+- [第13節](papers/sections/branch-model.tex) は円境界での線形化と境界節、[第14節](papers/sections/branch-trace.tex) は重複度を保つ分解代数のトレース。混合項の局所次数は二重零点でも二になる。
+- [第15節](papers/sections/phase-lifts.tex) は余接ファイバー型の境界、共通零点のジェット、相対符号。[第16節](papers/sections/phase-gluing.tex) は零点まで滑らかな摂動と帯の貼り合わせ。[第16節後半](papers/sections/phase-boundary.tex) では標準形式での Lagrangian 条件、端を固定した偏角グラフの可解性、曲線上の両端の整合を扱う。
+- [第17節](papers/sections/branch-node.tex) では $xy=b(s-\lambda)$ の節点の枝に作用する $b\eta$ と、$b=0$ での冪零部分圏および一次自己拡大の特殊化を計算する。
+
+底を固定した解析と、全空間の Hamiltonian・向き線・継続の比較は区別する。後者、内端での曲率、生成、同変圏の同定は未解決。[二枝の交点変数](01_research_notes.md#二枝の交点変数) に試すべき弧と先行研究を記す。
 
 ## 一因子の充填と相対 wrapped 深谷圏の懸垂
 
@@ -36,7 +45,6 @@ $M_n=\{\sum z_j^2=1-r^m\},\ D_n=\{r=0\},\ m\ge3,\ n\ge2$。定義10.4の両側�
 
 ```sh
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/relative-wrapped-suspension.tex"
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/conic-lifts.tex"
 python3 scripts/check_cyclic.py
 python3 scripts/check_positive.py
 python3 scripts/check_branches.py
@@ -46,4 +54,4 @@ python3 scripts/check_branches.py
 
 [正の濾過次数の検算](scripts/check_positive.py) は定理11.12と命題11.14の有限例を扱う。懸垂符号を実装し、五組のパラメータで閉性を107,136件、制限した二つの交換子を $c=1$ で検査する。
 
-[二枝の検算](scripts/check_branches.py) は次数1から7までの根の多重集合119例で、局所次数、行列式と重み付きの和、特異値の相殺を確認する。二重根での長さ二の代数も行列で検査する。両稿とも解析の一般的な検証、形式証明、初出性の確定は未了。
+[二枝の検算](scripts/check_branches.py) は次数1から7までの根の多重集合119例で、局所次数、行列式と重み付きの和、特異値の相殺を確認する。二重根での長さ二の代数も行列で検査する。さらに三頂点の木500例で内部弦を消した重みと出力を、節点では行列分解、二重拡大の代表元、特殊化の恒等式を検査する。解析の一般的な検証、形式証明、初出性の確定は未了。

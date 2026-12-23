@@ -39,9 +39,10 @@
 \newcommand{\Tw}{\operatorname{Tw}}
 \newcommand{\thick}{\operatorname{thick}}
 \setlength{\emergencystretch}{2em}
-\title{\texorpdfstring{$A$}{A} 型 Milnor ファイバーの部分充填と\\相対 wrapped 深谷圏の懸垂}
+\title{相対 wrapped 深谷圏の懸垂と因子の充填\\
+\texorpdfstring{$A$}{A} 型 Milnor ファイバーと円錐曲線束の二枝}
 \author{}
-\date{2026年12月23日\quad v0.8\quad 研究草稿}
+\date{2026年12月23日\quad v0.9\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -56,10 +57,18 @@ thimble の射から一変数の圏を復元し、その相対 Serre 関手の�
 関手の $[-1]$ シフトとなる。同変 Landau--Ginzburg 模型も与える。
 さらに、因子に向かう余芯も含めると曲率が必要となり、
 $n\ge3$ では球面の相対演算から曲率付き形式変形を復元できる。
+二回の懸垂で現れる円錐曲線束について、二枝の交点変数を区別した
+同変圏の比較を予想する。底の解を固定した境界値問題では、弦を指定しても
+零点の分配が持ち上げを決める。衝突の局所次数、線形化の障害、
+摂動と帯の貼り合わせを調べ、節点の例で次数二の作用を計算する。
 \end{abstract}
 \tableofcontents
 
+\part{因子の充填と相対懸垂の問題}
 \section{序論}
+\input{sections/filling-question}
+
+\subsection{標準対での結果}
 $m\ge3$ とする。$h$ は単根のみを持つ複素 $m$ 次多項式で、$h(0)\ne0$ とする。
 \[
  M_n=\{(r,z)\in\C\times\C^n:\textstyle\sum_j z_j^2=h(r)\},\qquad
@@ -387,6 +396,30 @@ $tx^m$ の $m$ 個の指標シフトと多項式環上で比較する。
 アフィン型から有限型への移行を局所化で扱う。本稿で可逆化するのは
 相対変数 $t$ である。特殊ファイバーから一般ファイバーへの関手はこの操作だけでは定まらない。
 
+\paragraph{円錐曲線束の持ち上げと既知の積公式}
+第III部で使う二項係数には先例がある。
+Auroux \cite[補題7、系8]{AurouxTori} は円境界の横断的な持ち上げを、
+Pascaleff \cite[命題4.4、4.24]{PascaleffBinodal} は切断間の積を扱う。
+Chan--Pomerleano--Ueda \cite[補題6.12、定理6.13、式(6.13.1)]{CPUToric}
+はトーリック三次元多様体のミラー上の切断について、零切断での一点評価と
+余接ファイバー境界を比較し、適合させた wrapped 積の係数を符号込みで求めた。
+同論文の定理7.17は通常の wrapped 理論との比較を与える。
+二つの判別点に関する積は同著者の \cite[補題6.3]{CPUConifold} にもある。
+ここで扱うのは、入力数によらず、共通零点が生じるときにも使える
+持ち上げの局所模型である。定理\ref{thm:phase-lift}、
+命題\ref{prop:phase-jets}、定理\ref{thm:phase-smooth}と
+系\ref{cor:phase-tree}を用いる。標準形式での Lagrangian 条件は
+命題\ref{prop:phase-lagrangian}、偏角を動かす境界値問題は
+定理\ref{thm:phase-graph}で扱う。
+非線形 Riemann--Hilbert 問題では、例えば \v{C}erne
+\cite[定理1.1、系1.2]{Cerne} が原点を囲む Jordan 曲線の族に対し
+指定した零因子以上の零点を持つ正則関数の存在を扱う。
+ここでは帯状端を持つ円板で、対数座標の非コンパクトなグラフ、
+零因子の指定と端の弦、内部の非斉次項を同時に課す。
+これらの一般性での初出性は未確認である。
+底の解を固定する仮定を外した wrapped 演算の比較は
+予想\ref{conj:two-branch}の一部であり、第II部の証明には用いない。
+
 \subsection{三次の場合}
 $UV=t_Aw_A-h(r)$ の形の四次元平滑化では、相対変数と区別した座標 $t_A$ を使い、
 $t_Aw_A-UV$ を非退化二次形式として対角化する。
@@ -399,6 +432,7 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 三因子を同時に数える相対理論で、二つの極因子の充填後の圏がこの比較に適合すること、
 および五つの非コンパクトな切断に対する演算との整合性は別の問題である。
 
+\part{標準対における一因子の充填と懸垂}
 \input{sections/cyclic-rigidity}
 \input{sections/cyclic-geometry}
 \input{sections/cyclic-koszul}
@@ -413,9 +447,20 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \input{sections/cyclic-intrinsic}
 \input{sections/cyclic-positive}
 
+\part{円錐曲線束の二枝と特異スペクトル成分}
+\input{sections/two-branch-problem}
+\input{sections/branch-model}
+\input{sections/branch-trace}
+\input{sections/phase-lifts}
+\input{sections/phase-gluing}
+\input{sections/branch-node}
+
 \begin{thebibliography}{99}
 \bibitem{AS} M.~Abouzaid, I.~Smith, \emph{Exact Lagrangians in plumbings},
 \href{https://arxiv.org/abs/1107.0129}{arXiv:1107.0129}.
+\bibitem{AurouxTori} D.~Auroux,
+\emph{Infinitely many monotone Lagrangian tori in $\mathbb R^6$},
+\href{https://arxiv.org/abs/1407.3725}{arXiv:1407.3725}.
 \bibitem{BAS} M.~S.~Borman, M.~El Alami, N.~Sheridan,
 \emph{Maurer--Cartan elements in symplectic cohomology from compactifications},
 \href{https://arxiv.org/abs/2408.09221}{arXiv:2408.09221}.
@@ -425,6 +470,15 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \bibitem{BSW} S.~Barmeier, S.~Schroll, Z.~Wang,
 \emph{Deformations of partially wrapped Fukaya categories of surfaces},
 \href{https://arxiv.org/abs/2512.16354}{arXiv:2512.16354}.
+\bibitem{Cerne} M.~\v{C}erne,
+\emph{Nonlinear Riemann--Hilbert problem for bordered Riemann surfaces},
+\href{https://arxiv.org/abs/math/0209320}{arXiv:math/0209320}.
+\bibitem{CPUConifold} K.~Chan, D.~Pomerleano, K.~Ueda,
+\emph{Lagrangian torus fibrations and homological mirror symmetry for the conifold},
+\href{https://arxiv.org/abs/1305.0968}{arXiv:1305.0968}.
+\bibitem{CPUToric} K.~Chan, D.~Pomerleano, K.~Ueda,
+\emph{Lagrangian sections on mirrors of toric Calabi--Yau 3-folds},
+\href{https://arxiv.org/abs/1602.07075}{arXiv:1602.07075}.
 \bibitem{CDRGG} B.~Chantraine, G.~Dimitroglou Rizell, P.~Ghiggini, R.~Golovko,
 \emph{Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors},
 \href{https://arxiv.org/abs/1712.09126v4}{arXiv:1712.09126v4}.
@@ -479,6 +533,9 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \href{https://arxiv.org/abs/0906.2230}{arXiv:0906.2230}.
 \bibitem{Pasc} J.~Pascaleff, \emph{Examples of homological mirror symmetry via Zariski descent},
 \href{https://arxiv.org/abs/2611.14310}{arXiv:2611.14310}.
+\bibitem{PascaleffBinodal} J.~Pascaleff,
+\emph{Floer cohomology in the mirror of the projective plane and a binodal cubic curve},
+\href{https://arxiv.org/abs/1109.3255}{arXiv:1109.3255}.
 \bibitem{PomSei} D.~Pomerleano, P.~Seidel, \emph{The quantum connection, Fourier-Laplace transform, and families of $A_\infty$-categories},
 \href{https://arxiv.org/abs/2308.13567v5}{arXiv:2308.13567v5}.
 \bibitem{PS} T.~Perutz, N.~Sheridan, \emph{Constructing the relative Fukaya category},

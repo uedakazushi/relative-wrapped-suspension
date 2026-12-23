@@ -1,0 +1,202 @@
+% !TeX root = ../relative-wrapped-suspension.tex
+\subsection{標準形式での境界条件}\label{sub:phase-graph}
+
+$Y$ を Kähler 多様体とし、$X$ に $Y\times\C^2$ の積の形式の制限を入れる。
+$L\subset U$ を Lagrangian とする。前節の積型の境界をこの形式と比較する。
+
+\begin{proposition}\label{prop:phase-lagrangian}
+$L$ の上で $v=e^{p+\ii\alpha}$ とし、$\alpha$ を定数、$p$ を自由とする
+持ち上げが Lagrangian であるための必要十分条件は $d\arg f|_L=0$ である。
+特に $L$ が完全でこの条件を満たせば、積の原始形式に関して持ち上げも完全である。
+底が曲線で $L$ が区間のとき、局所的に $t$ をその座標、$\phi=\arg f$ として
+\[
+ \theta(t,\mu)=\theta(t_0,\mu)
+   -\int_{t_0}^{t}\partial_\mu A(r,\mu)\,\phi'(r)\,dr,\qquad
+ A(t,\mu)=\tfrac12\bigl(\sqrt{\mu^2+|f(t)|^2}-\mu\bigr)
+\]
+と取ると、$\arg v=\theta(t,\mu)$ は Lagrangian の持ち上げを与える。
+\end{proposition}
+\begin{proof}
+垂直二座標から来る原始形式は
+$\tfrac12|u|^2d\arg u+\tfrac12|v|^2d\arg v
+ = A\,d\phi+\mu\,d\theta$ である。$\theta$ 一定なら
+$A=|f|^2e^{-2p}/2$ であり、微分の $dp$ を含む項は
+$-2A\,dp\wedge d\phi$ となる。従って必要性が従い、十分性と完全性も分かる。
+曲線のときは外微分の $d\mu\wedge dt$ の係数が
+$\partial_\mu A\,\phi'(t)+\partial_t\theta$ である。
+$\partial_p\mu=|v|^2+|u|^2>0$ なので、これは $p$ 上のグラフにも書ける。
+\end{proof}
+
+\subsection{偏角を実対数の関数にする}
+前項の境界の変化を扱うため、固定した底の写像上で
+\begin{equation}\label{eq:phase-graph}
+ \arg v=\alpha_j+\psi_j(z,\log|v|)\pmod {2\pi}
+       \qquad(z\in\text{境界弧 }j)
+\end{equation}
+を課す。$\psi_j$ は滑らかな実関数で、境界変数について固定した
+コンパクト部分に台を持ち、値と各階の微分は一様有界とする。
+特に端の弦は変えない。前項の公式も、$|f|$ が零から離れたコンパクトな
+区間で初期偏角を定数とすると、$p$ に関しこの有界性を持つ。
+実際、$\mu/\sqrt{\mu^2+|f(r)|^2}$ に $\mu=(e^{2p}-|f(t)|^2e^{-2p})/2$
+を代入すれば、$p$ の両無限遠で $e^{-2|p|}$ の滑らかな関数である。
+端までグラフを一致させる条件は別に必要である。
+
+\begin{lemma}\label{lem:phase-oblique}
+補題\ref{lem:phase-inverse}で $y|_{\partial\Sigma}=0$ を
+$y=\kappa x$ に変えても同型である。ここで $\kappa$ は境界上の滑らかな
+実関数でコンパクト台を持つ。
+\end{lemma}
+\begin{proof}
+境界は依然として極大全実条件で、端の作用素は変わらない。
+$\kappa$ を内部の襟に延ばし $y\mapsto y-\kappa x$ で定義域を固定する。
+$t\kappa$、$0\le t\le1$ に沿い、固定部分の楕円評価と帯の評価で
+Fredholm 性が保たれる（随伴にも同じ端の評価を使う）。従って指数は零である。
+余核を $*dh$ と書くと、内部の式は同じであり、部分積分の境界項から
+\[
+                 \partial_\nu h+\kappa\,\partial_\tau h=0
+\]
+を得る。$\tau$ は境界の正向きの単位接ベクトルである。
+随伴の楕円正則性から $h$ は滑らかである。境界極値では接微分が零なので
+Hopf の補題が使える。端の平均の議論は変わらない。従って余核が消え、
+重み付きの評価も補題\ref{lem:phase-inverse}と同様に従う。
+\end{proof}
+
+\begin{theorem}\label{thm:phase-graph}
+式\eqref{eq:phase-smooth}に境界条件\eqref{eq:phase-graph}を課しても、
+各分配について指定した弦を持つ解が一意に存在し、解は分解多項式の係数と
+底のデータに滑らかに依存する。従って持ち上げの局所次数は変わらない。
+\end{theorem}
+
+\begin{proof}
+端における $\psi_j$ の値が零なので、偏角の総増分は変わらない。
+零点近くでは $\bar\partial v=\ii v\Phi^{0,1}$ の右辺の係数の
+$\bar\partial$ 原始関数を取ると $v$ は正則関数と滑らかな単元の積である。
+従って同じ分配を持つ二つの $v$ の比には滑らかな対数がある。
+定理\ref{thm:phase-lift}の積型境界の解を基準とし、その実対数を
+$p^0$ と書く。補正 $w=(x,y)$ には式\eqref{eq:phase-gauge}と
+\[
+ y=t\Psi(z,x),\qquad
+ \Psi(z,x)=\psi_j(z,p^0(z)+x),\qquad 0\le t\le1
+\]
+を課す。端で対数を零に漸近させる標識がこの実数値の境界条件を決める。
+各端での対数の整数のずれは隣り合う弧で一致するためである。
+
+$t=0$ で解がある。二解の差、および解での線形化は
+補題\ref{lem:phase-oblique}の形となり、内部には $\partial_x F$、
+境界には $t\partial_x\Psi$ またはそれらの線分上の平均が加わる。
+境界の非斉次項は襟へ延長して除ける。従って解は一意で、解を持つ
+$t$ の集合は開である。以下、閉性のための一様評価を示す。
+
+\smallskip\noindent\textbf{一次微分の二乗積分。}
+$\mathcal D_\beta w=F(z,0)+x\sigma$ と書く。
+$\sigma$ は一様有界で固定部分に台を持つ。
+$H^1$ ノルムが無限に向かう列があれば、そのノルムで割った
+$w_i=(x_i,y_i)$ を取る。右辺の定数項と境界値 $y_i$ は零に収束する。
+弱星部分列と固定部分の強 $L^2$ 収束を使うと、弱極限は
+補題\ref{lem:phase-bounded}の核に入り零となる。
+従って $\mathcal D_\beta w_i\to0$ が強 $L^2$ で成り立つ。
+端の切断評価から $w_i$ 自身も全域で強 $L^2$ 収束する。
+
+規格化前に $P(z,x)=\int_0^x\Psi(z,r)\,dr$ と置くと、
+Stokes の公式により
+\[
+ \int_\Sigma dx\wedge dy=-\int_{\partial\Sigma}y\,dx
+   =t\int_{\partial\Sigma}(\partial_\tau P)(z,x)\,d\ell .
+\]
+最後は $x$ を固定した偏微分であり、絶対値は固定境界上の
+$\int C|x|\,d\ell$ で抑えられる。トレース評価により、ノルムの二乗で
+割ると零に収束する。ところが
+\[
+ \|dw_i\|_2^2=\|dy_i-*dx_i\|_2^2+2\int_\Sigma dx_i\wedge dy_i
+\]
+なので右辺が零に収束し、規格化に矛盾する。
+
+\smallskip\noindent\textbf{境界を含む一様連続性。}
+固定部分で $G=dy-*dx$ は任意の有限 $r>2$ について $L^r$ で一様有界である。
+これは右辺の一次増大と二次元の Sobolev 埋め込みによる。
+等角半円板で定義域を鏡映し、値域では
+$(x,y)\mapsto(x,2t\Psi(z,x)-y)$ を施して $w$ を延ばす。
+$\Psi$ は法方向に一定に延ばす。トレースが一致するので延長は $H^1$ で、
+Jacobian を $J$ と書けば円板上で
+\[
+              |Dw|^2\le C J(w)+C'(1+|G|^2)
+\]
+となる。右辺の $G$ は元の側から反射したノルムを使う。
+実際、元の側で $|Dw|^2=2J(w)+|G|^2$ であり、反射側では
+二つの鏡映の行列式がともに $-1$、値域の鏡映の微分が一様有界である。
+$z$ の陽な微分による Jacobian の差は $O(|Dw_{\mathrm{orig}}|)$ なので
+二乗の小定数倍と定数で吸収できる。ここで $J(w)$ は
+$-|G|^2/2$ 以上（反射側ではその定数倍からさらに定数を引いたもの以上）
+なので、共通の大きい $C$ を使える。
+
+任意の小円板で $E(\rho)=\int_{B_\rho}|Dw|^2$ と置く。
+ほとんど全ての半径で Stokes の公式と円周上の Wirtinger 不等式により
+$\int_{B_\rho}J(w)\le(\rho/2)\int_{\partial B_\rho}|D_\tau w|^2$
+である。従って $E(\rho)\le C_1\rho E'(\rho)+C_2\rho^{2-4/r}$ となる。
+$0<\epsilon<\min(1/C_1,2-4/r)$ を取り
+$(\rho^{-\epsilon}E(\rho))'$ の下界を固定半径まで積分すれば
+$E(\rho)\le C_3\rho^\epsilon$ を得る。内部でも同様であり、
+Morrey の評価で一様な $C^{0,\epsilon/2}$ 評価が従う。
+
+\smallskip\noindent\textbf{高階評価と収束。}
+襟で未知関数を $(x,y-t\Psi(z,x))$ に替える。変換と逆変換の値域微分は
+一様有界である。変換後の主部は Cauchy--Riemann 作用素の主部に
+逆変換の微分を合成したもので、係数は一様 Hölder 連続、境界は実直線である。
+各点で係数を凍結すれば、有界な実線形変換で一定の極大全実直線に対する
+通常の評価に帰着する。従って境界 Schauder 評価により
+固定部分の $C^{1,\epsilon/2}$ 評価を得る。反復で高階の一様評価が従う。
+端では斉次の一定係数方程式なので、帯のモード展開から小さい正の重みで
+高階評価が従う。重みを少し下げて部分列を取れば極限解を得る。
+これで閉性が示された。分配が動く場合は基準解を分解多項式の係数で取り、
+同じ可逆な線形化に陰関数定理を使えばよい。
+\end{proof}
+
+本定理は固定した底の解の上で境界グラフを動かす。
+以下で垂直な貼り合わせと曲線上の両端の整合を調べる。
+グラフを通じた継続写像の定義は別に確認する必要がある。
+
+\begin{corollary}\label{cor:phase-graph-gluing}
+系\ref{cor:phase-tree}で各頂点に式\eqref{eq:phase-graph}の境界条件を許す。
+グラフの変化は各固定部分に台を持ち、各階の微分を含め一様有界で
+滑らかに収束するとする。このとき同じ対数補正と局所次数の積公式が成立する。
+\end{corollary}
+\begin{proof}
+各頂点で定理\ref{thm:phase-graph}を使う。首での対数補間は境界条件を
+保つ。補正の線形化には $y-\kappa x$ のトレースを値域に加え、
+非斉次の境界データは固定部分の襟で延長する。$\kappa$ は固定部分に台を
+持ち、各階の微分が一様に抑えられる。式\eqref{eq:phase-uniform}に
+境界右辺の $C^{\ell,\alpha}$ ノルムを加えた評価は同じ背理法で従う。
+実際、頂点での極限の有界核が補題\ref{lem:phase-oblique}により消え、
+無限帯の作用素は変わらない。非線形境界項の一次近似の剰余にも
+固定部分で同じ小球の評価を使えるので、系\ref{cor:phase-tree}の反復が通る。
+\end{proof}
+
+\begin{proposition}\label{prop:phase-transport}
+命題\ref{prop:phase-lagrangian}の弧で $r=|f|^2$ は零から離れた有界な正の区間に値を取り、
+$\phi$ の全変動は有限とする。両端の近くで $\phi$ が一定であるとする。
+片端で $\theta$ を定数に指定したとき、反対の端でも $\mu$ によらず
+一定となるための必要十分条件は、符号付き測度
+\[
+                       r_*(d\phi)=0
+\]
+である。この場合には両端の定数は同じで、境界の変化は弧の内部に台を持つ。
+\end{proposition}
+\begin{proof}
+実数に持ち上げた両端の差は
+\[
+ T(\mu)=\frac12\int\left(1-\frac{\mu}{\sqrt{\mu^2+r}}\right)d\phi .
+\]
+一定なら $\mu\to+\infty$ から零であり、$\mu\to-\infty$ から
+$\int d\phi=0$ である。十分大きい正の $\mu$ について
+$(1+r/\mu^2)^{-1/2}$ の一様収束する展開を積分すると、全ての正整数 $j$ で
+$\int r^j\,d\phi=0$ となる。コンパクト区間上の多項式の稠密性から
+押し出し測度が零となる。逆は積分表示から明らかである。
+\end{proof}
+
+例えば $r$ が弧上で単調かつ単射なら $d\phi=0$ が必要である。
+実際 $Y=\C^*$、$f(t)=1+t$ とし、
+$t(\rho)=\rho e^{\ii\phi(\rho)}-1$、$2\le\rho\le3$ と取る。
+$\phi$ を内部に台を持つ非零の非負滑らかな関数とすれば、偏角の総変化は
+零だが $\int r\,d\phi=-2\int_2^3\rho\phi(\rho)\,d\rho\ne0$ である。
+従って、この弧を固定したまま標準形式で両端が一定のグラフを取ることは
+できない。この障害は底の弧や完全構造を変える可能性を排除しない。

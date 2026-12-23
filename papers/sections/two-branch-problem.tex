@@ -1,0 +1,80 @@
+% !TeX root = ../relative-wrapped-suspension.tex
+\section{二つの交点変数と同変圏の特異値}\label{sec:two-branch-problem}
+
+\subsection{二次懸垂と係数変更}
+第II部の幾何を二次元ずつ進めるには
+$Y=\C_r\times\C^n$、$f=h(r)-\sum z_i^2$ と置けばよい。
+判別因子は $M_n$、$X=\{uv=f\}$ は $M_{n+2}$ である。
+ここで $u,v$ は二つの新しい平方の線形結合である。
+従って第II部で追跡した $r=0$ はこの操作の後も残る別の因子である。
+二つの新しい因子 $E_u,E_v$ と取り違えると、何を埋め戻すかが変わる。
+
+一般に $Y$ 上の正則関数 $f$ が滑らかな因子 $D$ を定めるとし、
+$X$ に $\xi\cdot(u,v)=(\xi^{-1}u,\xi v)$ で円を作用させる。
+$U=Y\setminus D$ と置く。別の横断因子 $B$ を許し、係数 $\mathbf t$ を
+つける。$X$ 側では $B$ の逆像を取る。補空間の同型
+\[
+ X\setminus(E_u\cup E_v\cup\pi^{-1}B)
+ \simeq (U\setminus B)\times\C^*_v
+\]
+について積の Liouville 構造との比較があり、底の生成系と余接ファイバーの
+積が生成系を与える場合を考える。次数はこの積と整合し、$v$ の周回 $s$ と
+交点変数は次数零とする。交点数は $(E_u,E_v)$ の順に記す。
+
+\begin{conjecture}[二枝に対する相対懸垂]\label{conj:two-branch}
+上の完全な対に、交点濾過を保つ相対データを取る。
+第\ref{sub:filling-question}項の第二の構成で、底の $D$、全空間の
+$E_u,E_v$ への接触を記録する曲率付き変形
+$\mathfrak R_Y(h;\mathbf t)$、$\mathfrak R_X(a,b;\mathbf t)$ が存在し、
+選択に関して不変である。積の生成系での同定を延長し、
+$\C[s^{\pm1}][[a,b,\mathbf t]]$ 上の濾過付き同値
+\begin{equation}\label{eq:two-branch-formal}
+ \mathfrak R_X(a,b;\mathbf t)\simeq
+ \mathfrak R_Y(h;\mathbf t)\widehat\otimes_{h\mapsto a+bs}
+                       \C[s^{\pm1}][[a,b,\mathbf t]]
+\end{equation}
+がある。左辺の $s$ は円作用に由来する高次整合性を持つ中心作用とする。
+同値は単位、継続、共通 brane とその混合射を保つ。
+さらに曲率を解消する前に $s=\lambda\in\C^*$ を課した圏は、
+対応する相対同変圏の $\lambda$ 成分と同値で、制限とその随伴を保つ。
+\end{conjecture}
+
+これは自明な二直線束、積の同定と座標を指定した強い形である。
+例えば $\mathbf t=0$ で $a+b\lambda=0$ なら、右辺では元の穿孔側の
+生成対象が全て残る。これに対し、共通 brane だけを変形して
+特殊化した像が全体を生成するとは限らない。第\ref{sec:ring-whole}節の
+例がこの区別を必要とする。$a=b=1$ への延長は形式的主張に含まれない。
+
+\subsection{特異値に沿った微分}
+非零定数への代入が許されるとする。$b\ne0$ なら $h=0$ に対応する
+$\lambda$ は $-a/b\ne0$ のとき一意である。$a=b=1$ で
+$\lambda=-1$ を得る。Lekili--Segal \cite[予想A, D, E、注意1.23, 1.30]{LS}
+との対応では、特異成分の圏、次数二の作用、共通 brane と完備化の
+比較の三つを区別する。同論文の予想Eで用いる局所座標には高次補正の
+余地がある。例えば $h=1+s+O((1+s)^2)$ なら一次の検査をすべて通る。
+
+$h=0$ での構造写像の一次変形類を $\tau_D$ とする。
+曲率の項を含む Hochschild 複体を使い、$s-\lambda$ を局所座標に取れば
+\begin{equation}\label{eq:two-branch-support}
+ [\partial_s\mu_X]_{s=\lambda}=b\,\tau_D,\qquad
+ [s\partial_s\mu_X]_{s=\lambda}=-a\,\tau_D
+ \qquad(a+b\lambda=0)
+\end{equation}
+が予想の帰結となる。実際、構造方程式の微分はコサイクルを与え、
+座標変換の微分は同定の下で余境界を加える。あとは合成の微分である。
+従って $a=b=0$ と、$a+b\lambda=0$ だが $b\ne0$ の場合は、
+同じ圏が現れても作用が異なりうる。第\ref{sec:branch-node}節で
+この差を随伴から直接計算する。
+
+\subsection{局所計数の射程}
+底で交点数 $m$ の演算を $\mu_m^d$ とする。$d$ は入力数であり、零も許す。
+各孤立解に付ける係数について確かめたい式は
+\[
+ [a^p b^q]\mu_X^d=\binom{p+q}{q}s^q\,\mu_{p+q}^d .
+\]
+これは射の基底を固定した分裂模型での式である。二単根を別々の枝に
+割り振る二つの解は衝突で一点になる。その一点を一度だけ数えると
+$2abs$ を再現できない。第\ref{sec:branch-model}節では円境界に対して
+線形化と局所次数を求め、定理\ref{thm:branch-trace}では多項式重みを扱う。
+第\ref{sec:phase}節では各境界弧上の偏角を固定し、端での Hamiltonian 弦を
+指定して同じ係数を得る。いずれも底の解を与えた上での結果である。
