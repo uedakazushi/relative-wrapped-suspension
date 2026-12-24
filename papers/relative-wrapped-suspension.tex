@@ -42,7 +42,7 @@
 \title{相対 wrapped 深谷圏の懸垂と因子の充填\\
 \texorpdfstring{$A$}{A} 型 Milnor ファイバーと円錐曲線束の二枝}
 \author{}
-\date{2026年12月24日\quad v0.10\quad 研究草稿}
+\date{2026年12月24日\quad v0.11\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -63,7 +63,9 @@ $n\ge3$ では球面の相対演算から曲率付き形式変形を復元でき
 摂動と帯の貼り合わせを調べ、節点の例で次数二の作用を計算する。
 $uv=1+w,\ w\ne0$ では、対数被覆の直線から完全 Lagrangian の列を作り、
 全空間の多角形の計数で有向圏を定める。その指定した射での導来局所化から
-$xy=a+bs$ の完全複体の圏を得る。通常の wrapping との比較は未解決である。
+$xy=a+bs$ の完全複体の圏を得る。同じ曲面の正実切断は通常の wrapped 圏を生成する。
+別の共終系で二つの巻きによる積の台を求め、一節点の絶対 HMS を入力に
+この切断の二枝の積を複素数上の基底の規格化を除いて復元する。
 \end{abstract}
 \tableofcontents
 
@@ -420,7 +422,7 @@ Chan--Pomerleano--Ueda \cite[補題6.12、定理6.13、式(6.13.1)]{CPUToric}
 ここでは帯状端を持つ円板で、対数座標の非コンパクトなグラフ、
 零因子の指定と端の弦、内部の非斉次項を同時に課す。
 これらの一般性での初出性は未確認である。
-底の解を固定する仮定を外した wrapped 演算の比較は
+全対象についての wrapped 演算の比較は
 予想\ref{conj:two-branch}の一部であり、第II部の証明には用いない。
 
 \subsection{直線の持ち上げによる二変数の積}
@@ -462,6 +464,31 @@ $xy=1+s,\ s\ne0$ が境界の一点の爆発と狭義変換の除去から現れ
 対応を仮定してはいない。第\ref{sec:moment-ends}--\ref{sec:spiral-localization}節の
 個々の結果の初出性は未確認である。
 
+\subsection{正実切断と通常の wrapped 積}
+同じ曲面で正実切断 $K=\{w,u,v>0\}$ を取る。
+先行する絶対的な計算のうち、Pascaleff
+\cite[定義2、定理1.2、第7節]{PascaleffBinodal} は正実軸上の切断と
+巻いた切断の間の零次 Floer 群と積を扱う。
+同著者の \cite[第5.2節、定理5.1]{Pasc} は一節点の場合を含む
+絶対 HMS と Viterbo 制限を述べる。
+Groman \cite[第1節]{Groman} は半トーリックな SYZ ファイブレーションに
+適した wrapped 理論で切断の自己射環を計算する。
+本稿で調べるのは通常の円錐的な巻き方において、二つの因子との交点数を
+独立に記録すると絶対積に含まれた情報をどこまで取り出せるかである。
+
+命題\ref{prop:real-cocore}で $K$ が通常の圏を生成することを直接示す。
+部分 Legendre 変換で端の剪断を吸収し、底と垂直方向の巻きの組ごとに
+弦が高々一本になる共終系を取る（命題\ref{prop:conical-chords}）。
+定理\ref{thm:conical-support}により、入力と出力の組ごとに
+二枝への交点数は一定となる。従って絶対積での相殺は二枝を区別しても残る。
+ここまではミラー同値を使わない。次に \cite[定理5.1]{Pasc} から
+絶対圏の抽象的な同値だけを取り、底の作用の忠実性と、巻きの符号ごとにだけ
+加法的となる第二の整数を使って二項係数を復元する。
+定理\ref{thm:weighted-section}は、複素数上で標識ごとの非零定数倍を許せば、
+この共終系での重み付き積と定理\ref{thm:spiral-product}が一致することを示す。
+各弦の幾何的輸送や、全対象上の高次演算の比較とは区別する。
+絶対環の表示そのものは既知であり、標識と交点数を含む復元の初出性は未確認である。
+
 \subsection{三次の場合}
 $UV=t_Aw_A-h(r)$ の形の四次元平滑化では、相対変数と区別した座標 $t_A$ を使い、
 $t_Aw_A-UV$ を非退化二次形式として対角化する。
@@ -500,6 +527,8 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \input{sections/spiral-polygons}
 \input{sections/spiral-cap}
 \input{sections/spiral-localization}
+\input{sections/conical-section}
+\input{sections/winding-reconstruction}
 
 \begin{thebibliography}{99}
 \bibitem{AbouzaidBased} M.~Abouzaid,
@@ -554,6 +583,10 @@ $m=3$ の非零係数では式\eqref{eq:ring-koszul-triangle}により
 \href{https://arxiv.org/abs/0904.4713}{arXiv:0904.4713}.
 \bibitem{EG} P.~Etingof, V.~Ginzburg, \emph{Noncommutative complete intersections and matrix integrals},
 \href{https://arxiv.org/abs/math/0603272}{arXiv:math/0603272}.
+\bibitem{Groman} Y.~Groman,
+\emph{The wrapped Fukaya category for semi-toric Calabi--Yau},
+J.~Eur.~Math.~Soc.~26 (2024), 2373--2439,
+\href{https://doi.org/10.4171/JEMS/1466}{doi:10.4171/JEMS/1466}.
 \bibitem{HKLog} P.~Hacking, A.~Keating,
 \emph{Homological mirror symmetry for log Calabi--Yau surfaces},
 \href{https://arxiv.org/abs/2005.05010v3}{arXiv:2005.05010v3}.

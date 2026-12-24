@@ -1,8 +1,8 @@
-"""Relative wrapped suspension, Part III, v0.10, 2026-12-24. Run with Python 3 and SymPy."""
+"""Relative wrapped suspension, Part III, v0.11, 2026-12-24. Run with Python 3 and SymPy."""
 from fractions import Fraction as Q
 from itertools import combinations, combinations_with_replacement, product
 from math import comb, prod
-from sympy import Matrix, Poly, Symbol, eye, zeros
+from sympy import Matrix, Poly, Symbol, eye, zeros, symbols, simplify
 
 
 def norm_coefficients(roots):
@@ -144,6 +144,43 @@ def check_associativity():
     return count
 
 
+def check_legendre():
+    # Partial Legendre transform. A,C,D are G_tt, G_tm, G_mm.
+    A, C, D = symbols("A C D", nonzero=True)
+    actions = Matrix([[A, C], [0, 1]])
+    velocities = Matrix([[1, 0], [-C, -D]])
+    hessian = velocities * actions.inv()
+    assert hessian == hessian.T and simplify(hessian.det() + D/A) == 0
+    # mu -> -mu and p -> p+mu, with G(t,-mu) = G(t,mu)+t*mu.
+    shear = Matrix([[1, 1], [0, -1]])
+    other = hessian.subs(C, -C-1)
+    assert (shear.T * other * shear - hessian).applyfunc(simplify) == zeros(2)
+
+
+def check_two_windings():
+    # Compare the support condition with the possible Laurent exponents.
+    count = 0
+    for p, q, d in product(range(-12, 13), repeat=3):
+        if not d:
+            continue
+        possible = {0, d} == {p+q, p+q-1}
+        assert possible == ((d == 1 and p+q == 1) or
+                            (d == -1 and p+q == 0))
+        if possible:
+            assert {-d*(p+q), 1-d*(p+q)} == {0, -d}
+            count += 1
+    # Branch exchange sends v-winding k to n_+-k and q to m-q.
+    trials = 0
+    for n, r, k, h in product(range(-7, 8), repeat=4):
+        m = defect(n, r)
+        for q in range(m+1):
+            exchanged = max(n+r, 0)-(k+h-q)
+            assert exchanged == max(n, 0)-k+max(r, 0)-h-(m-q)
+            assert comb(m, q) == comb(m, m-q)
+            trials += 1
+    return count, trials
+
+
 if __name__ == "__main__":
     total = 0
     for m in range(1, 8):
@@ -160,3 +197,7 @@ if __name__ == "__main__":
     print("node: matrix factorization, connecting class and specialization identities OK")
     print(check_triangles(), "lifted triangles: exact vertical slices OK")
     print(check_associativity(), "winding triples: two-variable associativity OK")
+    check_legendre()
+    normalizations, exchanges = check_two_windings()
+    print("Partial Legendre Hessian and branch shear OK")
+    print(normalizations, "normalizations and", exchanges, "branch exchanges OK")
