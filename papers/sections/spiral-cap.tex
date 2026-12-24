@@ -1,0 +1,108 @@
+% !TeX root = ../relative-wrapped-suspension.tex
+\subsection{交点を固定して動かす境界}\label{sub:spiral-cap}
+式\eqref{eq:spiral-product}のうち、底の標識も上の標識も零となる射を
+入力のない円板から得る。境界で対象を動かすため、
+固定した対象上の曲率を数える演算とは異なる。
+
+$i<j$ として $\lambda_i$ から $\lambda_j$ まで傾きを減らし、
+切片には二つの端点を通るアフィン関数
+\[
+ c(\lambda)=(\lambda_i+\lambda_j)\lambda-\lambda_i\lambda_j
+\]
+を用いる。途中の直線は全て
+$Z_* =-(\lambda_i+\lambda_j)-\ii\lambda_i\lambda_j$ を通り、
+切片は $(0,1]$ に入る。この直線を式\eqref{eq:spiral-angle}と同じ
+負の無限遠での標識で持ち上げたものを $K(\lambda)$ とする。
+上半平面の無限遠を負の帯状端とし、実軸の増加方向に
+$\lambda(t)$ を $\lambda_i$ から $\lambda_j$ まで滑らかに単調に動かす。
+両端の十分先では定数とする。
+
+\begin{proposition}\label{prop:spiral-cap}
+出力の重みを $\gamma_{ij}$ とする式\eqref{eq:moment-floer}で、
+境界を $K(\lambda(t))$ に動かす。帯の先で指定通りなら、
+$\beta$ の境界への引き戻しはコンパクト部分で零でなくてもよい。
+このとき全ての出力を合わせて正則解が一つであり、
+その出力は $e_{ij}(0,0)$ である。従って符号を除いてこの元を得る。
+\end{proposition}
+\begin{proof}
+定義域と境界の動かし方を固定する。対数被覆に持ち上げると、
+連結な実軸に沿って直線の整数平行移動は変化できない。従って
+$n=0$ である。$Z=W-Z_*$ は無限遠で零に収束し、境界では
+$\alpha(t)=\arctan\lambda(t)$ として $Z(t)\in e^{\ii\alpha(t)}\mathbb R$ である。
+従って
+\[
+   \int_{\mathbb H} Z^*(dx\wedge dy)
+      =\frac12\int_{\mathbb R}|Z(t)|^2\alpha'(t)\,dt\le0 .
+\]
+ここで $x,y$ は複素平面の実座標であり、帯の切断辺からの寄与は極限で消える。
+正則性から $Z=0$ であり、同じ計算で底の核も零である。
+
+余核について、対数の枝を $0<\arg(z-t)<\pi$ と取り
+\[
+ P(z)=\exp\left(\ii\alpha(+\infty)
+            -\frac1\pi\int_{\mathbb R}\alpha'(t)\log(z-t)\,dt\right)
+\]
+とする。これは有限な実軸上で滑らかな非零境界値を持ち
+（実部の対数積分は部分積分で微分を $\alpha'$ に移せる）、
+境界偏角は $\alpha$ である。無限遠での増大は
+$|z|^{(\alpha(-\infty)-\alpha(+\infty))/\pi}$ と同程度である。
+命題\ref{prop:spiral-base}と同様に余核の一形式に $P$ を掛けて反射すると、
+球面上で無限遠に高々単純極を持つので零である。
+
+底は定数であり、境界のグラフはコンパクト部分で動いて両端で一定の
+グラフに一致する。$m=0$ だから $k=0$ だけが可能である。
+定理\ref{thm:moment-lift}の補間では最初の $\beta_0$ だけ境界への
+引き戻しを零に取ればよい。補題\ref{lem:moment-linear}で内部の係数の
+境界制限は任意であり、補間中の先験評価も $\beta$ の接成分を用いない。
+従って同じ存在・一意性と垂直正則性を得る。底の同型と合わせて結論を得る。
+\end{proof}
+
+\subsection{移動の向きと端での評価}
+$\varphi_H^\tau$ を $H$ の時間 $\tau$ の流れとする。
+$\beta=dF$ を取り、帯の先で $F=\gamma_{ij}t_e$、
+境界で $F$ が $0$ から $\gamma_{ij}$ に増加するとする。
+$\widehat w(z)=\varphi_H^{-F(z)}\widetilde w(z)$ とすれば、
+方程式は複素構造 $(\varphi_H^{-F(z)})_*J$ の下での正則性に移り、
+境界は $\varphi_H^{-F(t)}K(\lambda(t))$ となる。これは
+$\varphi_H^{-i\Gamma}K_i$ と $\varphi_H^{-j\Gamma}K_j$ を結ぶ移動を
+共通の回転で表したものである。$F$ を傾きのアフィン関数
+$\gamma_{ij}(\lambda_i-\lambda)/(\lambda_i-\lambda_j)$ に選ぶ。
+
+\begin{lemma}\label{lem:spiral-flux}
+この移動を逆向き、すなわち傾きが増加する向きに見る。
+$\lambda$ を時間に取ったとき、Lagrangian 上の無限小変形を与える
+Hamiltonian の制限には、両方向の無限遠でともに正に発散する関数を取れる。
+正確には $d=\lambda_i+\lambda_j$、
+$r(t,\lambda)=|1+\exp(t+\ii(\lambda t+c(\lambda)))|^2$ とすると
+\begin{equation}\label{eq:spiral-flux}
+ G_\lambda(\xi,\mu)=\frac{\xi^2}{2}+d\xi+
+   \int_{-\infty}^\xi\frac{(t+d)e^{2t}}{2\sqrt{\mu^2+r(t,\lambda)}}\,dt
+     +\frac{\gamma_{ij}}{\lambda_i-\lambda_j}h(\mu)
+\end{equation}
+を取れる。ここで発散は $(\xi,\mu)$ が平面の任意のコンパクト集合を離れる
+ときの意味である。
+\end{lemma}
+\begin{proof}
+回転前に $A=(\sqrt{\mu^2+r}-\mu)/2$、$\phi=\arg f$ と置く。
+全空間の形式は $d\xi\wedge dt+dA\wedge d\phi+d\mu\wedge d\theta$ である。
+パラメータ付き埋め込みを $\iota_\lambda$ と書く。
+$dr\wedge d\phi=2e^{2\xi}d\xi\wedge dt$ を用いると、
+$-\omega(\partial_\lambda\iota_\lambda,d\iota_\lambda(-))$ の
+$d\xi$ 係数は
+$(\xi+d)(1+2e^{2\xi}A_r)$、
+$d\mu$ 係数は $\partial_\lambda\theta+A_\mu\partial_\lambda\phi$ である。
+後者は $\theta=-\int A_\mu\,d\phi$ を微分し部分積分すると
+\[
+ \int_{-\infty}^\xi A_{\mu r}
+       (r_t\phi_\lambda-r_\lambda\phi_t)\,dt
+       =\int_{-\infty}^\xi 2e^{2t}(t+d) A_{\mu r}\,dt
+\]
+となる。従って式\eqref{eq:spiral-flux}の最初の三項が原始関数である。
+回転により $-F'(\lambda)h(\mu)$ が加わる。積分の負の部分は
+$t<-d$ に限られ、$|f|$ の一様下界から一様有界である。
+$\xi^2/2+d\xi$ と $h(\mu)$ がそれぞれ正に発散するので結論を得る。
+\end{proof}
+
+この計算は Lagrangian に沿う速度と、上の特定の円板の計数を与える。
+接触境界で円錐的に延長できるか、またこの動かし方が通常の正の
+wrapping の系で共終となるかは別に調べる必要がある。

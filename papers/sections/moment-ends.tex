@@ -1,0 +1,260 @@
+% !TeX root = ../relative-wrapped-suspension.tex
+\section{端で曲がる境界とモーメント写像の Hamiltonian}\label{sec:moment-ends}
+
+\subsection{両端を固定する条件の限界}
+第\ref{sec:phase-gluing}節で得た輸送の判定には次の帰結がある。
+底が正則円板で、各帯の極限が $D$ の外の点であるとする。
+標準形式の下で各境界弧を命題\ref{prop:phase-lagrangian}の
+Lagrangian に持ち上げ、その両端で全ての $\mu$ に対し偏角が定数なら、
+各弧に沿い $\int d\arg f=0$ である。
+実際、輸送の差 $T(\mu)$ が円周値で一定なら実数に持ち上げても一定で、
+$\mu\to\pm\infty$ の極限を比較すればよい。両端での収束が指数的であれば
+境界弧に沿う全変動は有限で、この議論は端の近傍で定数でなくても成り立つ。
+従って偏角原理により全交点数は零になる。
+正の交点数を得るには、端の極限自体が $\mu$ に依存することを許す必要がある。
+
+ここでは $Y$ は Kähler 曲線、$X=\{uv=f(w)\}$ には積の Kähler 形式の
+制限と標準の複素構造を入れる。底の写像 $w$ は正則とする。
+$\beta$ は第\ref{sec:phase}節と同じく境界に引き戻すと零、各端で
+$\gamma_e\,dt_e$、$\gamma_e>0$ とする。零点上でも同じ一形式を使う。
+\[
+ \mu=\tfrac12(|v|^2-|u|^2),\qquad
+ h'(\mu)=\tfrac12\operatorname{arsinh}\mu,\qquad H=h(\mu),\quad h(0)=0.
+\]
+$X_H=h'(\mu)(0,-\ii u,\ii v)$ は底に射影すると零である。従って
+\begin{equation}\label{eq:moment-floer}
+ (d\widetilde w-X_H\otimes\beta)^{0,1}=0,\qquad \widetilde w=(w,u,v)
+\end{equation}
+は底の正則性と式\eqref{eq:phase-smooth}で $\Phi=h'(\mu)\beta$ とした式に一致する。
+これは $uv=0$ まで定義された一つの Hamiltonian の方程式である。
+
+境界弧ごとに実数値の滑らかな関数 $\Theta(z,p)$ を選び、
+$\arg v=\Theta(z,p)\bmod 2\pi$ とする。ここで $p=\log|v|$ である。
+各弧で値と全ての微分は一様有界とし、端 $e$ の下辺、上辺でそれぞれ
+$\Theta_{e,0}(p),\Theta_{e,1}(p)$ に、$p$ に関して一様に各階の微分込みで
+指数収束するとする。$g=f\circ w$ は各端で定数 $g_e\ne0$ に同様に
+指数収束し、境界で零を避けるとする。端の座標では
+\[
+ F_e(p)=\frac{\gamma_e}2
+   \operatorname{arsinh}\!\left(\frac{e^{2p}-|g_e|^2e^{-2p}}2\right),
+ \qquad B_e(p)=F_e(p)-\Theta_{e,1}(p)+\Theta_{e,0}(p).
+\]
+以下の条件を課す。
+\begin{equation}\label{eq:moment-gap}
+                   \inf_{p\in\mathbb R} B'_e(p)>0 .
+\end{equation}
+$F_e(p)-\gamma_ep$ は有界であり、$B_e$ は実直線の微分同相になる。
+弦 $j_e\in\Z$ は
+\[
+ B_e(p_e)=2\pi j_e,\qquad
+ v_e(t)=\exp\bigl(p_e+\ii(\Theta_{e,0}(p_e)+t F_e(p_e))\bigr),\qquad
+ u_e=g_e/v_e
+\]
+で定まる。弧上の実数値の持ち上げを両端で共通に用いる。
+
+\subsection{端の直線が一致しない場合の可逆性}
+\begin{lemma}\label{lem:moment-linear}
+$\mathcal D_\sigma(x,y)=dy-*dx-x\sigma$ に $y=\kappa x$ の境界条件を課す。
+滑らかな実一形式 $\sigma$ と境界上の実関数 $\kappa$ は各端で
+$a(t)\,dt$ と定数 $\kappa_0,\kappa_1$ に全微分込みで指数収束するとする。
+端ごとに
+\[
+                    D=\int_0^1 a(t)\,dt-\kappa_1+\kappa_0>0
+\]
+ならば、負端一つ、正端任意個の円板でこの作用素は
+$H^1\to L^2$ および十分小さい正の重みの Hölder 空間の間の同型である。
+\end{lemma}
+\begin{proof}
+極限の帯作用素は $\partial_s+A$、
+$A(x,y)=(a(t)x-y_t,x_t)$ である。
+各端点で $y=\kappa_i x$ を課すと部分積分の境界形式が消え、
+随伴の境界条件も同じである。従って $A$ は自己随伴で、
+グラフノルムは $H^1$ ノルムと同値、レゾルベントはコンパクトである。
+核では $x$ は定数で $y_t=ax$ だから $Dx=0$ となり、核は零である。
+従って補題\ref{lem:phase-inverse}の帯の評価が使える。
+実際の境界条件は襟で $y$ から傾きの差と $x$ の積を引いて極限のものに戻す。
+帯の十分先で作用素の差は $H^1\to L^2$ の小摂動であり、随伴にも同じ
+切断評価を使える。これで Fredholm 性が従う。
+$\sigma,\kappa$ を $\beta,0$ から線形補間すると $D$ は正のままで、
+境界上の直線を襟で固定して連続な作用素族を得る。従って指数は零である。
+
+余核を $*dH_0$ と書く。補題\ref{lem:phase-oblique}と同じ部分積分により
+\[
+ LH_0=\Delta H_0-\langle\sigma,*dH_0\rangle=0,\qquad
+ NH_0=\partial_\nu H_0+\kappa\partial_\tau H_0=0,\qquad dH_0\in L^2 .
+\]
+正端で $Q'(0)=\kappa_0-D/3,\ Q''=a-D/3$ と選ぶと
+$Q'(1)=\kappa_1+D/3$ である。$U=s+Q(t)$ は端の十分先で
+$LU<0,\ NU>0$ を満たす。断面平均の増大は Cauchy--Schwarz により
+$O(1+\sqrt{s})$、断面上の振幅は $\|\partial_t H_0\|_{L^2(0,1)}$ 以下なので、
+無限遠に向かう切断列上で $H_0=o(s)$ が一様に成り立つ。
+従って $\pm H_0-\epsilon U$ の最大値は、十分遠い切断までの領域で
+手前の断面にある。$\epsilon\downarrow0$ によりこの正端の値域は
+手前の断面の値域に含まれる。全ての正端をこのように除くと、
+最大値原理と Hopf の補題から、全体の振幅は唯一の負端での
+任意に遠い切断での振幅で抑えられる。これが零に向かう切断列があるので
+$H_0$ は一定である。重み付き評価は補題\ref{lem:phase-inverse}の
+共役と帯片への分割で従う。
+\end{proof}
+
+\begin{remark}\label{rem:moment-linear-decay}
+同じ係数で端に有界な斉次解は指数減衰する。
+実際、極限の全無限帯では固有モード展開により有界核は零である。
+従って局所境界 Schauder 評価と平行移動による背理法から、
+全無限帯上の有界な $C^{\ell,\alpha}$ 解の一様ノルムは
+右辺の一様 $C^{\ell-1,\alpha}$ ノルムと境界値 $y-\kappa_i x$ の
+一様 $C^{\ell,\alpha}$ ノルムの和で抑えられる。
+ここで各ノルムは単位長の帯片で測る。半無限帯の解を手前で切断し、
+高さ $N$ で滑らかに止めた $|s|$ を $\rho_N$ として
+$e^{\delta\rho_N}$ を掛ける。微分の誤差 $O(\delta)$ と、
+遠方での係数差の小さい項を左辺に吸収して $N\to\infty$ とすればよい。
+同じ証明は係数差が各必要階の一様ノルムで零に収束するだけでも、
+内部と境界の非斉次項が指数減衰すれば使える。
+\end{remark}
+
+\subsection{全域で同じ Hamiltonian を使う持ち上げ}
+\begin{theorem}\label{thm:moment-lift}
+上記の仮定と式\eqref{eq:moment-gap}の下、$m$ を $g$ の零点の総重複度、
+$q=\sum_{e>0}j_e-j_0$ とする。式\eqref{eq:moment-floer}の持ち上げは
+$0\le q\le m$ のときに限り存在する。$v$ に次数 $q$ の部分零因子を
+指定するごとに解は一つであり、局所次数は命題\ref{prop:branch-chart}の
+$d(P,Q)$ である。共通零点のない場合に垂直線形化は同型となる。
+結論は零入力も含み、底の解、境界グラフと帯のデータについて局所的に
+一様である。族では端の指数率と式\eqref{eq:moment-gap}の下界を一様とする。
+\end{theorem}
+
+\begin{proof}
+零点近傍で $\bar\partial v=\ii h'(\mu)\beta^{0,1}v$ の係数を局所的に
+$\bar\partial$ 積分すると、$v$ は正則関数と滑らかな単元の積である。
+$u$ には逆の単元を使える。境界の総偏角を計算すると、各弧での
+$\Theta$ の増分が端の二つの $\Theta$ の差と相殺し、残るのは $2\pi q$ である。
+従って分配条件は必要である。
+
+\smallskip\noindent\textbf{パラメータによる変形。}
+各分配に対し、零点を囲む小円板上で消え、帯の先で $\beta$ に等しい
+$\beta_0$ を取る。$0\le l\le1$ に対し
+\[
+ \Phi_l=(1-l)p\beta_0+l\,h'(\mu)\beta,\qquad
+ \arg v=l\Theta(z,p)
+\]
+を使う。弦を決める関数は $(1-l)\gamma_ep+l B_e(p)$ となる。
+従って同じ整数ラベルで弦を滑らかに動かせる。補間中の実対数を $p_e=p_e(l)$ と書く。$l=0$ では
+定理\ref{thm:phase-lift}の解がある。これを基に、各端で弦の対数の差を
+切断関数で加えた基準写像を $(u_l^0,v_l^0)$ とし、
+$uv=g$ を保つため $u$ には逆の因子を掛ける。角の差は下辺から実数で
+持ち上げる。この基準は方程式を満たす必要はない。
+$v=v_l^0e^{x+\ii y},\ u=u_l^0e^{-x-\ii y}$ と置くと
+\begin{equation}\label{eq:moment-correction}
+ dy-*dx=\Phi_l(z,u,v)-\Phi_0(z,u_0^0,v_0^0)-C_l,\qquad
+ y=l\Theta(z,\log|v_l^0|+x)-\theta_l^{\mathrm{cut}}
+\end{equation}
+となる。ここで $C_l=d\theta_l^{\mathrm{cut}}-*dp_l^{\mathrm{cut}}$、
+$p_l^{\mathrm{cut}}+\ii\theta_l^{\mathrm{cut}}$ は加えた対数の差である。
+同じ分配と弦を持つ全解がこの形に書ける。実際、比の対数は零点を越えて
+存在し、隣り合う境界弧上の $2\pi$ の整数倍のずれは共通の弦を介して一致する。
+
+線形化では補題\ref{lem:moment-linear}の $D$ が、補間した弦の関数の
+$p$ 微分になる。二解の差に対しても線分上の微分の平均を使えば、
+端の極限は同じである。非斉次の境界値は襟で延長できるので、
+一意性と重み付き空間での解集合の開性が従う。
+
+\smallskip\noindent\textbf{一様な上限。}
+$W=(x,y)$ と置く。式\eqref{eq:moment-correction}の内部の右辺は
+$C(1+|x|)$ で抑えられる。実際
+\[
+ \partial_x h'(\mu)
+     = \sqrt{\frac{\mu^2+|g|^2}{1+\mu^2}}
+\]
+であり、基準写像での値は有界である。$S=\|W\|_\infty\to\infty$
+となる列があれば $\widehat W=(X,Y)=W/S$ と規格化する。
+$G=dY-*dX$ は一様有界で、境界値 $Y$ を $z,X$ の関数として書くと
+値は $O(1/S)$、一階微分は一様有界である。
+
+このとき規格化した列は帯片を含め局所一様に Hölder 連続である。
+実際、定理\ref{thm:phase-graph}の境界の鏡映を使うと、内部と鏡映後の
+円板の両方で $|D\widehat W|^2\le C J(\widehat W)+C'$ を得る。
+切断関数 $\chi$ に対し
+\[
+ \int\chi^2\,dX\wedge dY=-2\int\chi X\,d\chi\wedge dY
+\]
+であるから、右辺を Cauchy--Schwarz で評価して微分の二乗の小定数倍を
+吸収すると、一段小さい円板で一様な $H^1$ 評価を得る。
+円周の Wirtinger 不等式と Morrey の評価を同定理のように適用すればよい。
+
+各端で $|g|$ は正の上下界を持つので $h'(\mu)-p$ は一様有界である。
+従って $\mathcal D_\beta\widehat W$ はそこで一様に零に向かう。
+固定部分では $g\ne0$ の各点で同様の有界性があり、
+補間した一形式を使えば全域で
+\[
+       \mathcal D_{(1-l)\beta_0+l\beta}\widehat W\longrightarrow0
+       \quad\text{が局所 }L^2\text{ で成り立つ。}
+\]
+零点近くでは先の一様上界と優収束を用いた。
+絶対値が $1/2$ 以上の点を選ぶ。それが端に逃げれば、平行移動で
+$\mathcal D_{\gamma_e dt}$、$Y=0$ の全無限帯上の有界非零解を得て矛盾する。
+固定部分に残れば、$l$ の収束部分列を取り、上の極限作用素で $Y=0$ の
+非零有界核を得る。各端での減衰と補題\ref{lem:moment-linear}に反する。
+従って $S$ は有界である。規格化しない解にも同じ局所評価を使い、
+境界を直線化した後の Schauder 評価で全ての局所微分を一様に抑えられる。
+
+\smallskip\noindent\textbf{弦への一様収束。}
+遠方に逃げる点を中心に平行移動すると、部分列の極限は全無限帯上で
+固定された極限データを満たす。実数値に持ち上げた偏角と実対数から
+極限弦を引き、再び $(x,y)$ と書くと
+\[
+  x_s-y_t+F(x)=0,\qquad y_s+x_t=0,\qquad y(s,i)=\psi_i(x(s,i))
+        \quad(i=0,1).
+\]
+$F$ は $(1-l)\gamma_ep+lF_e(p)$ の $p_e$ からの増分、
+$\psi_i$ は $l\Theta_{e,i}$ の増分である。$F-\psi_1+\psi_0$ は
+零で消え狭義単調増加である。
+$G_i(x)=\int_0^x r\psi_i'(r)\,dr$ として
+\[
+ I(s)=\int_0^1\left(\int_0^{x(s,t)} F(r)\,dr-x y_t\right)dt
+            +G_1(x(s,1))-G_0(x(s,0))
+\]
+と置く。端点項の微分が部分積分の境界項を消し、
+$I'=-\int_0^1(x_s^2+y_s^2)\,dt$ である。$I$ は有界だから
+両無限遠で平行移動した部分列に停留解を得る。停留解では $x$ は定数、
+$F(x)=\psi_1(x)-\psi_0(x)$ なので $(x,y)=0$ に限る。
+ゆえに $I$ の両極限はともに零で全解が零となる。
+この議論は元の解の族が弦に各階の微分込みで一様に収束することを示す。
+
+実際の端の式を弦の周りで平均微分によって線形に書く。
+弦を代入した誤差は内部・境界とも指数減衰し、係数差は高階まで一様に
+零に向かう。注意\ref{rem:moment-linear-decay}により一様な指数評価を得る。
+補間パラメータのコンパクト性と弦の非退化性から重みは共通に取れる。
+少し小さい重みで部分列の極限を取って閉性が従う。
+
+最後に、分配が動くときには初期解を定理\ref{thm:phase-lift}の分解座標で
+取り、零点上で滑らかな式\eqref{eq:moment-correction}に陰関数定理を使う。
+逆向きにも、各小円板で $\ii h'(\mu)\beta^{0,1}$ の局所原始関数を
+固定した線形解作用素で求め、単元を除いてから零点多項式を回収できる。
+従って局所次数は同じである。共通零点がなければ垂直束の枠 $(-u,v)$
+が全域で使え、先の可逆性が垂直線形化にそのまま適用される。
+\end{proof}
+
+\begin{corollary}\label{cor:moment-neck}
+系\ref{cor:phase-graph-gluing}において、各頂点で本節の方程式を使い、
+同じ極限弦を持つ帯を貼る。零点は固定部分にとどまり、固定部分のデータは
+零因子とともに収束し、首の底と境界グラフは両端からの距離を $r_1,r_2$ として
+共通の極限データから全微分込みで $O(e^{-\epsilon r_1}+e^{-\epsilon r_2})$
+以内とする。$\beta$ は首で $\gamma\,dt$ とする。このとき同じ垂直貼り合わせと
+局所次数の積公式が成り立つ。
+\end{corollary}
+\begin{proof}
+首の中央で各半分のデータを滑らかに極限へ延ばし、実際の零点を使う。
+延長部分では $g$ を零から離したまま延ばせばよい。そこで $g$ が正則で
+なくても、$v$ の式だけを解いて $u=g/v$ とする証明はそのまま通る。
+各半分の解の指数評価は一様である。実際、前定理の背理法で平行移動した
+全無限帯上の極限はここでも同じ弦であり、線形評価の定数も一様である。
+対数補間の誤差は内部と境界の双方で指数的に小さい。
+一様逆の背理法では、頂点上の有界核は補題\ref{lem:moment-linear}と
+注意\ref{rem:moment-linear-decay}で消え、全無限帯の有界核は
+自己随伴作用素 $A$ のスペクトルから消える。非線形剰余の評価は
+全ての単位帯片で一様である。外端にも非線形項があるため、ここでは
+外端だけに十分小さい指数重みを掛けた一様 Hölder ノルムで反復する。
+重みによる誤差を一様逆評価に吸収でき、線形化は各有限長で可逆である。
+従って同じ縮小写像の議論が通る。中間の整数標識と局所次数は
+系\ref{cor:phase-tree}と同様に決まる。
+\end{proof}

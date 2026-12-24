@@ -1,0 +1,105 @@
+% !TeX root = ../relative-wrapped-suspension.tex
+\section{有向圏の局所化と二つの係数変更}\label{sec:spiral-localization}
+
+\subsection{二つの積の比較}
+$B=\C[a,b]$、$S=B[s^{\pm1}]$ と置く。底と全空間のそれぞれに
+\[
+ A_Y=\C[h,x,y]/(xy-h),\qquad
+ A_X=S[x,y]/(xy-a-bs)
+\]
+を対応させる。ここで $h$ は底の交点変数である。
+$T$ を可換環、$A$ を $T$ 代数とするとき、$\mathcal D_T(A)$ は
+非負整数を対象とし、$i<j$ の射を $A$、$i=i$ の自己射を $T$、
+逆方向の射を零とする次数零の有向圏を表す。合成は乗法による。
+\[
+ z_n=
+ \begin{cases}
+ x^n&n\ge0,\\
+ y^{-n}&n<0
+ \end{cases}
+\]
+と書く。以下の議論は多項式係数で行い、形式完備化は使わない。
+
+\begin{proposition}\label{prop:spiral-directed}
+第\ref{sec:spiral}節の有向圏は $\mathcal D_B(A_X)$ と同型である。
+底だけを取り、$-1$ との交点を $h$ で数えた有向圏は
+$\mathcal D_{\C[h]}(A_Y)$ と同型である。狭義に増加する対象間の射と積は
+$h\mapsto a+bs$ による係数変更で対応する。
+\end{proposition}
+\begin{proof}
+$E$ を任意の可換環とする。$E[x,y]/(xy-c)$ は $c\in E$ が零因子でも
+$z_n$ を基底とする自由 $E$ 加群である。$xy$ を消去すると存在が分かり、
+非零の多項式と $xy-c$ との積の最高全次数部分が $xy$ で割り切れるため
+一意である。積は $z_n z_r=c^{m(n,r)}z_{n+r}$ となる。
+底では命題\ref{prop:spiral-base}と同じ直線境界の向きを用い、弦を $z_n$ に送る。
+全空間では
+\[
+                      e_{ij}(n,k)\longmapsto z_n s^{-k}
+\]
+とすれば式\eqref{eq:spiral-product}そのものである。なお形式的に入れた
+対角の単位の係数はそれぞれ $\C[h]$ と $B$ であり、$S$ への係数拡大で
+対角をそのまま同一視してはいない。
+\end{proof}
+
+\subsection{標識零の射}
+$\epsilon_i:i\to i+1$ を $1_A$ で表される射とする。全空間でこれは
+$e_{i,i+1}(0,0)$ である。右 dg 加群 $M$ が局所的であるとは、
+全ての $M(i+1)\to M(i)$ が $\epsilon_i$ により擬同型となることをいう。
+
+\begin{theorem}\label{thm:spiral-localization}
+$\mathcal D_T(A)$ の全対象を一対象へ送り、狭義に増加する射上で
+恒等写像を与える関手 $Q:\mathcal D_T(A)\to A$ を取る。
+$Q$ による制限は右 dg 加群の導来圏 $D(A)$ を局所的な加群の
+充満部分圏と同一視する。従ってこの導来局所化のコンパクト対象は
+$\operatorname{Perf}(A)$ である。特に二つの有向圏について
+\begin{equation}\label{eq:spiral-perf}
+ \operatorname{Perf}(A_Y)\otimes^{\mathbf L}_{\C[h],\,h\mapsto a+bs} S
+                 \simeq \operatorname{Perf}(A_X)
+\end{equation}
+を得る。圏のテンソル積では冪等完備な完全包を取る。
+\end{theorem}
+\begin{proof}
+$P_i=\Hom_{\mathcal D_T(A)}(-,i)$ とし、$\epsilon_i$ によって
+$P_\infty=\operatorname{hocolim}_i P_i$ を作る。各対象で評価すると、
+有限個の項の後では恒等写像でつながる $A$ の列となる。
+従って $P_\infty=Q^*A$ が導来圏で成立し、左 $A$ 作用も持つ。
+局所的な右加群 $M$ に対し
+\[
+ \mathbf R\Hom(P_\infty,M)
+    \simeq \operatorname{holim}_i M(i)\simeq M(0)
+\]
+である。最後の同値は最初の項への射影である。特に
+$A\to\mathbf R\End(P_\infty)$ は擬同型となる。局所的な加群は
+直和と錐で閉じており、$P_\infty$ はその中でコンパクトな生成対象である。
+実際、全てのシフトからの射が零なら各 $M(i)$ は零となる。
+より直接には $Q^*$ は $-\otimes_A^{\mathbf L}P_\infty$ であり、
+この関手と $\mathbf R\Hom(P_\infty,-)$ の随伴の単位は
+$A$ で同型、従って直和と錐により全体で同型になる。余単位の錐は
+局所的で $P_\infty$ から見て零なので零である。
+これで導来圏の主張が従う。コンパクト対象については
+\cite[第3.5節]{KellerDG} の生成による記述を使う。
+最後に $A_Y$ は $\C[h]$ 自由であり、通常のテンソル積が導来テンソル積を
+計算する。自由加群を生成対象とすれば式\eqref{eq:spiral-perf}を得る。
+\end{proof}
+
+\subsection{トーラスと節点に戻る}
+$b=1,\ a=q$ とすると、$s$ を消去した環は
+\[
+ \C[q,x,y,(xy-q)^{-1}]
+ \simeq\C[q,x,y,z]/((xy-q)z-1).
+\]
+$q=0$ では二次元トーラスである。$q\ne0$ を固定して $s=-q$ に
+係数変更すると、環は $R=\C[x,y]/(xy)$ となり、式\eqref{eq:spiral-perf}の
+右辺は $\operatorname{Perf}(R)$ を与える。ここでも $s$ の係数環上の自由性が
+ある。系\ref{cor:node-nil}の通り、この圏に $R/(x)$ は含まれない。
+従ってこの計数と局所化だけでは、節点の全有界連接圏を必要とする
+特異成分を得られない。
+
+本節で可逆化した $\epsilon_i$ は命題\ref{prop:spiral-cap}の円板で実現される。
+命題\ref{prop:spiral-continuation}は一対の境界を固定したまま
+垂直の重みを変える比較であり、この二つの構成を区別する。
+補題\ref{lem:spiral-flux}は境界の移動の向きを検査するが、
+無限遠での円錐化を与えない。また $H=h(\mu)$ は $\mu$ を有界に保って底で無限遠に
+向かう列を制御しない。従って式\eqref{eq:spiral-perf}を幾何的な
+全 wrapped 圏の同値に進めるには、端での共終性、$\epsilon_i$ の同定、
+および局所化後の生成が必要である。

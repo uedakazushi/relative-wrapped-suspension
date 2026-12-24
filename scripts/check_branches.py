@@ -1,5 +1,6 @@
-"""Relative wrapped suspension, Part III, v0.9, 2026-12-23. Run with Python 3 and SymPy."""
-from itertools import combinations_with_replacement, product
+"""Relative wrapped suspension, Part III, v0.10, 2026-12-24. Run with Python 3 and SymPy."""
+from fractions import Fraction as Q
+from itertools import combinations, combinations_with_replacement, product
 from math import comb, prod
 from sympy import Matrix, Poly, Symbol, eye, zeros
 
@@ -74,6 +75,75 @@ def check_node():
     assert delta1*ez == -b*ex and delta2*ex == zeros(2, 1)
 
 
+def defect(n, r):
+    return max(n, 0)+max(r, 0)-max(n+r, 0)
+
+
+def section_at_zero(slopes, shifts, pi):
+    """Vertical slice of the lifted triangle using rational arithmetic."""
+    cuts = [a*a+2*j*pi for a, j in zip(slopes, shifts)]
+    # The three sides on the vertical axis have values cuts[i].  Use
+    # the opposite vertices to select a half-line for each side.
+    lo, hi = [], []
+    for i in range(3):
+        j, k = (i+1) % 3, (i+2) % 3
+        x = (cuts[k]-cuts[j])/(slopes[j]-slopes[k])
+        side = (slopes[j]-slopes[i])*x+cuts[j]-cuts[i]
+        assert side != 0
+        (lo if side > 0 else hi).append(i)
+    return cuts, lo, hi
+
+
+def check_triangles():
+    count = 0
+    for slopes in combinations([Q(1, 2**i) for i in range(6)], 3):
+        for n, r in product(range(-6, 7), repeat=2):
+            shifts = (0, n, n+r)
+            signatures = []
+            # Every side test is affine in pi, so matching strict signs
+            # at these classical bounds certify the signs at pi itself.
+            for pi in (Q(333, 106), Q(355, 113)):
+                cuts, lo, hi = section_at_zero(slopes, shifts, pi)
+                assert lo and hi
+                signs = []
+                for c in cuts:
+                    j = int((c+pi)//(2*pi))
+                    assert (2*j-1)*pi < c < (2*j+1)*pi
+                    signs.append(j)
+                signatures.append((lo, hi, signs))
+            assert signatures[0] == signatures[1]
+            num = max(0, min(signs[i] for i in hi)-max(signs[i] for i in lo))
+            assert num == defect(n, r)
+            count += 1
+    return count
+
+
+def compose_shifts(left, right, extra):
+    # Record the decrease in output winding, with both exponents retained.
+    coeffs = {}
+    for (a, b), mult in left.items():
+        for (c, d), other in right.items():
+            for q in range(extra+1):
+                key = a+c+extra-q, b+d+q
+                coeffs[key] = coeffs.get(key, 0)+mult*other*comb(extra, q)
+    return coeffs
+
+
+def check_associativity():
+    one = {(0, 0): 1}
+    count = 0
+    for n, r, t in product(range(-9, 10), repeat=3):
+        first = compose_shifts(one, one, defect(n, r))
+        last = compose_shifts(one, one, defect(r, t))
+        lhs = compose_shifts(first, one, defect(n+r, t))
+        rhs = compose_shifts(one, last, defect(n, r+t))
+        assert lhs == rhs
+        count += 1
+    assert compose_shifts(one, one, defect(2, -2)) == {
+        (2, 0): 1, (1, 1): 2, (0, 2): 1}
+    return count
+
+
 if __name__ == "__main__":
     total = 0
     for m in range(1, 8):
@@ -88,3 +158,5 @@ if __name__ == "__main__":
     print(check_gluing(), "labelled three-vertex trees: coefficients OK")
     check_node()
     print("node: matrix factorization, connecting class and specialization identities OK")
+    print(check_triangles(), "lifted triangles: exact vertical slices OK")
+    print(check_associativity(), "winding triples: two-variable associativity OK")
